@@ -1,0 +1,6 @@
+[gd_resource type="Theme" load_steps=2 format=3 uid="uid://bkr456rqh2rwc"]
+
+[ext_resource type="FontFile" uid="uid://bu2jrhthyq306" path="res://Art/KiwiSoda.ttf" id="1_omxv1"]
+
+[resource]
+RichTextLabel/fonts/normal_font = ExtResource("1_omxv1")

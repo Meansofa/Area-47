@@ -1,0 +1,36 @@
+[gd_scene load_steps=3 format=4 uid="uid://bgmf4j8ncsqqy"]
+
+[ext_resource type="PackedScene" uid="uid://8f2ujmkkl4y7" path="res://Scenes/main_room.tscn" id="1_lsht4"]
+[ext_resource type="TileSet" uid="uid://cq5jqomf7p2pm" path="res://Scenes/tilemap.tres" id="2_fr46g"]
+
+[node name="Rooms" type="Node2D"]
+
+[node name="Objects" type="TileMapLayer" parent="."]
+tile_set = ExtResource("2_fr46g")
+
+[node name="starting_room" parent="." instance=ExtResource("1_lsht4")]
+
+[node name="Objects2" type="TileMapLayer" parent="starting_room"]
+tile_map_data = PackedByteArray("AAACAPn/AQAAAAAAAgATAOX/AQAAAAAAAwATAPn/AQAAAAAAAwAIANz/AAADAAkAAAAKAPj/AAABAAkAAAAKAP7/AAABAAkAAAANAOn/AAAEAAkAAAANAPH/AAACAAkAAAAOAPP/AAAFAAkAAAARANz/AAADAAkAAAARAPL/AAADAAkAAAATANr/AAAFAAkAAAATAPH/AAAEAAkAAAA=")
+tile_set = ExtResource("2_fr46g")
+
+[node name="room2" parent="." instance=ExtResource("1_lsht4")]
+position = Vector2(480, 0)
+
+[node name="Objects" type="TileMapLayer" parent="room2"]
+tile_map_data = PackedByteArray("AAAFAPv/AQAAAAAABgARAPH/AQAAAAAAAwASAN7/AQAAAAAABgASAOX/AQAAAAAABQATAOv/AQAAAAAAAgAUAOD/AQAAAAAABAAHAOn/AAADAAkAAAAHAOr/AAAAAAkAAAAIAOz/AAADAAkAAAAPAOL/AAABAAkAAAAQAOn/AAAFAAkAAAATAPD/AAABAAkAAAATAPn/AAAAAAkAAAAUAOT/AAACAAkAAAAVANr/AAAFAAkAAAA=")
+tile_set = ExtResource("2_fr46g")
+
+[node name="room3" parent="." instance=ExtResource("1_lsht4")]
+position = Vector2(1008, -16)
+
+[node name="Objects2" type="TileMapLayer" parent="room3"]
+tile_map_data = PackedByteArray("AAABAPP/AQAAAAAAAwADAOH/AQAAAAAABAAEAOz/AQAAAAAABAAFANv/AQAAAAAABQAGAPP/AQAAAAAAAgAHAOb/AQAAAAAAAwAIANr/AQAAAAAABQABAN3/AAAAAAkAAAABAOD/AAADAAkAAAAGAO3/AAAAAAkAAAAIAPf/AAABAAkAAAAJAOD/AAACAAkAAAAJAOn/AAADAAkAAAAPAPj/AAACAAkAAAAQAOb/AAAEAAkAAAAUAP3/AAAFAAkAAAAVAOf/AAAFAAkAAAA=")
+tile_set = ExtResource("2_fr46g")
+
+[node name="room4" parent="." instance=ExtResource("1_lsht4")]
+position = Vector2(1520, -8)
+
+[node name="Objects2" type="TileMapLayer" parent="room4"]
+tile_map_data = PackedByteArray("AAAIAOj/AQAAAAAABQAKAOP/AQAAAAAABAALAO7/AQAAAAAABAAMAPb/AQAAAAAABAARANr/AQAAAAAAAgARAOT/AQAAAAAAAgASAOT/AQAAAAAAAgACAPX/AAAFAAkAAAAHAO//AAAAAAkAAAAKAOX/AAADAAkAAAAMAN7/AAABAAkAAAANAOP/AAADAAkAAAAOAPf/AAAAAAkAAAAPAPn/AAACAAkAAAAVAOj/AAAEAAkAAAA=")
+tile_set = ExtResource("2_fr46g")

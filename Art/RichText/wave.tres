@@ -1,0 +1,18 @@
+[gd_resource type="RichTextEffect" script_class="WaveEffect" load_steps=2 format=3 uid="uid://bddyoos2c5fhk"]
+
+[sub_resource type="GDScript" id="GDScript_fm652"]
+script/source = "extends RichTextEffect
+class_name WaveEffect
+
+# This tells Godot the tag name: [wave][/wave]
+var bbcode = \"wave\"
+
+func _process_custom_fx(char_fx: CharFXTransform) -> bool:
+	# Animate vertical offset with sine wave
+	var t = Time.get_ticks_msec() / 1000.0
+	char_fx.offset.y = sin(t * 5.0 + char_fx.relative_index * 0.5) * 5.0
+	return true
+"
+
+[resource]
+script = SubResource("GDScript_fm652")

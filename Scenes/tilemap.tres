@@ -1,0 +1,222 @@
+[gd_resource type="TileSet" load_steps=15 format=3 uid="uid://cq5jqomf7p2pm"]
+
+[ext_resource type="Texture2D" uid="uid://b8611414w3upx" path="res://Art/2D Pixel Dungeon Asset Pack/character and tileset/Dungeon_Tileset.png" id="1_mn7mv"]
+[ext_resource type="Theme" uid="uid://bkr456rqh2rwc" path="res://Art/Themes/main.tres" id="2_qqvsw"]
+[ext_resource type="RichTextEffect" uid="uid://bddyoos2c5fhk" path="res://Art/RichText/wave.tres" id="3_5onab"]
+[ext_resource type="PackedScene" uid="uid://husns6fgcfdl" path="res://Scenes/Objects/chest.tscn" id="4_1wk53"]
+[ext_resource type="PackedScene" uid="uid://br7beewbnmpem" path="res://Scenes/Objects/chest_2.tscn" id="5_mvhio"]
+[ext_resource type="PackedScene" uid="uid://nea4s57143fx" path="res://Scenes/Objects/chest_3.tscn" id="6_18khn"]
+[ext_resource type="PackedScene" uid="uid://d1i7q76ej6pgl" path="res://Scenes/Objects/chest_4.tscn" id="7_otx0k"]
+[ext_resource type="PackedScene" uid="uid://dqm7fneysrqrt" path="res://Scenes/Objects/chest_5.tscn" id="8_5aocs"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_c1alk"]
+texture = ExtResource("1_mn7mv")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:0/0 = 0
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+4:0/0 = 0
+4:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+5:0/0 = 0
+5:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+6:0/0 = 0
+7:0/0 = 0
+8:0/0 = 0
+9:0/0 = 0
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+5:1/0 = 0
+5:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+6:1/0 = 0
+7:1/0 = 0
+8:1/0 = 0
+9:1/0 = 0
+0:2/0 = 0
+0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+4:2/0 = 0
+5:2/0 = 0
+5:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+6:2/0 = 0
+7:2/0 = 0
+8:2/0 = 0
+9:2/0 = 0
+0:3/0 = 0
+0:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+4:3/0 = 0
+5:3/0 = 0
+5:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+6:3/0 = 0
+6:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+7:3/0 = 0
+7:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+8:3/0 = 0
+9:3/0 = 0
+0:4/0 = 0
+0:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:4/0 = 0
+1:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:4/0 = 0
+2:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:4/0 = 0
+3:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+4:4/0 = 0
+4:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+5:4/0 = 0
+5:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+6:4/0 = 0
+7:4/0 = 0
+8:4/0 = 0
+9:4/0 = 0
+0:5/0 = 0
+0:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:5/0 = 0
+1:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:5/0 = 0
+2:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:5/0 = 0
+3:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+4:5/0 = 0
+4:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+5:5/0 = 0
+5:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+6:5/0 = 0
+7:5/0 = 0
+8:5/0 = 0
+9:5/0 = 0
+0:6/0 = 0
+1:6/0 = 0
+2:6/0 = 0
+3:6/0 = 0
+4:6/0 = 0
+5:6/0 = 0
+6:6/0 = 0
+6:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+7:6/0 = 0
+7:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+8:6/0 = 0
+9:6/0 = 0
+0:7/0 = 0
+1:7/0 = 0
+2:7/0 = 0
+3:7/0 = 0
+4:7/0 = 0
+5:7/0 = 0
+6:7/0 = 0
+7:7/0 = 0
+8:7/0 = 0
+9:7/0 = 0
+0:8/0 = 0
+0:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-5.0620613, -4.0219116, 5.062061, -4.0219116, 4.9927173, 5.963524, -5.036045, 5.75548)
+1:8/0 = 0
+1:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:8/0 = 0
+2:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:8/0 = 0
+3:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+4:8/0 = 0
+5:8/0 = 0
+6:8/0 = 0
+7:8/0 = 0
+8:8/0 = 0
+9:8/0 = 0
+0:9/0 = 0
+1:9/0 = 0
+2:9/0 = 0
+3:9/0 = 0
+4:9/0 = 0
+5:9/0 = 0
+6:9/0 = 0
+7:9/0 = 0
+8:9/0 = 0
+9:9/0 = 0
+0:10/0 = 0
+1:10/0 = 0
+2:10/0 = 0
+3:10/0 = 0
+4:10/0 = 0
+5:10/0 = 0
+6:10/0 = 0
+7:10/0 = 0
+8:10/0 = 0
+9:10/0 = 0
+
+[sub_resource type="GDScript" id="GDScript_qm5jc"]
+resource_name = "Chest"
+script/source = "@tool
+extends StaticBody2D
+
+@onready var open: Sprite2D = $Open
+@onready var close: Sprite2D = $Close
+@onready var e: RichTextLabel = $E
+
+func _input(event: InputEvent) -> void:
+	if Input.is_key_pressed(KEY_E) and e.visible:
+		open_chest()
+
+func _ready() -> void:
+	e.visible = false
+	open.visible = false
+	close.visible = true
+
+func _on_area_2d_body_entered(body: Node2D) -> void:
+	if body.is_in_group(\"Player\"):
+		if close.visible:
+			e.visible = true
+		else:
+			e.visible = false
+
+func _on_area_2d_body_exited(body: Node2D) -> void:
+	if body.is_in_group(\"Player\"):
+		e.visible = false
+	
+func open_chest():
+	close.visible = false
+	open.visible = true
+	e.visible = false
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qm5jc"]
+size = Vector2(12, 11)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xvtkw"]
+radius = 33.01515
+
+[sub_resource type="PackedScene" id="PackedScene_ppun3"]
+_bundled = {
+"conn_count": 2,
+"conns": PackedInt32Array(4, 0, 30, 29, 2, 0, 0, 4, 0, 32, 31, 2, 0, 0),
+"editable_instances": [],
+"names": PackedStringArray("Chest", "script", "StaticBody2D", "Close", "texture", "region_enabled", "region_rect", "Sprite2D", "Open", "CollisionShape2D", "position", "shape", "Area2D", "debug_color", "E", "z_index", "offset_left", "offset_top", "offset_right", "offset_bottom", "theme", "bbcode_enabled", "text", "fit_content", "scroll_active", "autowrap_mode", "vertical_alignment", "custom_effects", "RichTextLabel", "_on_area_2d_body_entered", "body_entered", "_on_area_2d_body_exited", "body_exited"),
+"node_count": 7,
+"node_paths": [],
+"nodes": PackedInt32Array(-1, -1, 2, 0, -1, 1, 1, 0, 0, 0, 0, 7, 3, -1, 3, 4, 1, 5, 2, 6, 3, 0, 0, 0, 7, 8, -1, 3, 4, 1, 5, 2, 6, 4, 0, 0, 0, 9, 9, -1, 2, 10, 5, 11, 6, 0, 0, 0, 12, 12, -1, 0, 0, 4, 0, 9, 9, -1, 2, 11, 7, 13, 8, 0, 0, 0, 28, 14, -1, 13, 15, 9, 16, 10, 17, 11, 18, 12, 19, 10, 20, 13, 21, 2, 22, 14, 23, 2, 24, 15, 25, 16, 26, 17, 27, 18, 0),
+"variants": [SubResource("GDScript_qm5jc"), ExtResource("1_mn7mv"), true, Rect2(16, 128, 16, 16), Rect2(16, 144, 16, 16), Vector2(0, 1), SubResource("RectangleShape2D_qm5jc"), SubResource("CircleShape2D_xvtkw"), Color(0.6971458, 0.49279982, 0, 0.41960785), 100, -4.0, -27.0, 5.0, ExtResource("2_qqvsw"), "[wave]E", false, 0, 1, [ExtResource("3_5onab")]],
+"version": 3
+}
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_10afp"]
+scenes/1/scene = SubResource("PackedScene_ppun3")
+scenes/2/scene = ExtResource("4_1wk53")
+scenes/3/scene = ExtResource("5_mvhio")
+scenes/4/scene = ExtResource("6_18khn")
+scenes/5/scene = ExtResource("7_otx0k")
+scenes/6/scene = ExtResource("8_5aocs")
+
+[resource]
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_c1alk")
+sources/1 = SubResource("TileSetScenesCollectionSource_10afp")

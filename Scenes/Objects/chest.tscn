@@ -1,0 +1,88 @@
+[gd_scene load_steps=7 format=3 uid="uid://husns6fgcfdl"]
+
+[ext_resource type="Texture2D" uid="uid://b8611414w3upx" path="res://Art/2D Pixel Dungeon Asset Pack/character and tileset/Dungeon_Tileset.png" id="1_7p1hd"]
+[ext_resource type="Theme" uid="uid://bkr456rqh2rwc" path="res://Art/Themes/main.tres" id="2_najnx"]
+[ext_resource type="RichTextEffect" uid="uid://bddyoos2c5fhk" path="res://Art/RichText/wave.tres" id="3_ddwwk"]
+
+[sub_resource type="GDScript" id="GDScript_qm5jc"]
+resource_name = "Chest"
+script/source = "@tool
+extends StaticBody2D
+
+@onready var open: Sprite2D = $Open
+@onready var close: Sprite2D = $Close
+@onready var e: RichTextLabel = $E
+
+func _input(event: InputEvent) -> void:
+	if Input.is_key_pressed(KEY_E) and e.visible:
+		open_chest()
+
+func _ready() -> void:
+	e.visible = false
+	open.visible = false
+	close.visible = true
+
+func _on_area_2d_body_entered(body: Node2D) -> void:
+	if body.is_in_group(\"Player\"):
+		if close.visible:
+			e.visible = true
+		else:
+			e.visible = false
+
+func _on_area_2d_body_exited(body: Node2D) -> void:
+	if body.is_in_group(\"Player\"):
+		e.visible = false
+	
+func open_chest():
+	close.visible = false
+	open.visible = true
+	e.visible = false
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bagqn"]
+size = Vector2(12, 12)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xvtkw"]
+radius = 33.01515
+
+[node name="Chest" type="StaticBody2D"]
+script = SubResource("GDScript_qm5jc")
+
+[node name="Close" type="Sprite2D" parent="."]
+texture = ExtResource("1_7p1hd")
+region_enabled = true
+region_rect = Rect2(32, 128, 16, 16)
+
+[node name="Open" type="Sprite2D" parent="."]
+visible = false
+texture = ExtResource("1_7p1hd")
+region_enabled = true
+region_rect = Rect2(32, 144, 16, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_bagqn")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_xvtkw")
+debug_color = Color(0.6971458, 0.49279982, 0, 0.41960785)
+
+[node name="E" type="RichTextLabel" parent="."]
+visible = false
+z_index = 100
+offset_left = -4.0
+offset_top = -27.0
+offset_right = 5.0
+offset_bottom = -4.0
+theme = ExtResource("2_najnx")
+bbcode_enabled = true
+text = "[wave]E"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+vertical_alignment = 1
+custom_effects = [ExtResource("3_ddwwk")]
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]

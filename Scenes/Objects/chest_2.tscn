@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3 uid="uid://br7beewbnmpem"]
+
+[ext_resource type="PackedScene" uid="uid://husns6fgcfdl" path="res://Scenes/Objects/chest.tscn" id="1_jvnbe"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jvnbe"]
+size = Vector2(10, 10)
+
+[node name="Chest" instance=ExtResource("1_jvnbe")]
+
+[node name="Close" parent="." index="0"]
+region_rect = Rect2(16, 128, 16, 16)
+
+[node name="Open" parent="." index="1"]
+region_rect = Rect2(16, 144, 16, 16)
+
+[node name="CollisionShape2D" parent="." index="2"]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_jvnbe")
