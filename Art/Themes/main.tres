@@ -3,4 +3,5 @@
 [ext_resource type="FontFile" uid="uid://bu2jrhthyq306" path="res://Art/KiwiSoda.ttf" id="1_omxv1"]
 
 [resource]
+Button/colors/icon_normal_color = Color(0.9841835, 0, 0.4299745, 1)
 RichTextLabel/fonts/normal_font = ExtResource("1_omxv1")

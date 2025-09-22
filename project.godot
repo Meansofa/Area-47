@@ -17,7 +17,7 @@ config/icon="res://icon.svg"
 
 [autoload]
 
-Variables="*res://Scripts/global_variables.gd"
+GlobalVariables="*res://Scripts/global_variables.gd"
 
 [display]
 
@@ -31,6 +31,7 @@ window/handheld/orientation=1
 
 Player=""
 room=""
+Chest=""
 
 [input]
 

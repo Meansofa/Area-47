@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://cohdhckequlwv"]
+[gd_scene load_steps=7 format=3 uid="uid://cohdhckequlwv"]
 
 [ext_resource type="Texture2D" uid="uid://b8611414w3upx" path="res://Art/2D Pixel Dungeon Asset Pack/character and tileset/Dungeon_Tileset.png" id="1_54mbb"]
 
@@ -6,31 +6,67 @@
 resource_name = "Door"
 script/source = "extends StaticBody2D
 
-@export var room : Array[NodePath]
+@onready var game_manager = get_tree().root.get_node(\"Main\")
+@onready var close: Sprite2D = $Close
+@onready var open: Sprite2D = $Open
+@onready var closed_collision: CollisionShape2D = $ClosedCollision
+
+func _ready() -> void:
+	open.visible = false
+	close.visible = true
+	closed_collision.disabled = false
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body.is_in_group(\"Player\"):
-		teleport_room()
-		Variables.room_number += 1
+		teleport_room() #position the next room after opening the door
+		
+		game_manager.room_number += 1
+		reset_door()
 
 func get_random_room() -> Node:
 	var rooms: Array = []
 	for room in get_parent().get_parent().get_children():
-		if room != get_parent() and room.name != \"starting_room\" and room.is_in_group(\"room\"):
+		if room != get_parent() and room.is_in_group(\"room\") and room.name != \"starting_room\":
 			rooms.append(room)
 	
-	print(\"rooms.size(): \", rooms.size())
 	if rooms.is_empty():
 		return null
 	return rooms[randi() % rooms.size()]
 
+#Check if the player is in a special room designed for that room_number
+func special_room_number(room) -> bool:
+	if game_manager.room_number % 10 == 0: #check if room_number is at 10, 20, 30, etc.
+		return true
+
+	#room.name == str(Variables.room_number): #The room must have the node name of just a numer
+	return false
+		
+
 func teleport_room():
 	var random_room = get_random_room()
+	random_room.huh()
+	#random_room.get_parent().get_node(\"Chests\").assign_key_to_random_chest()
+	#print(\"random_room.get_parent().name: \",random_room.get_parent().name)
 	
 	#var viewport_height = int(get_viewport().get_visible_rect().size.y)
 	var viewport_height = 640
-	random_room.position.y = Variables.room_number * viewport_height * -1
+	random_room.position.y = game_manager.room_number * viewport_height * -1
 	random_room.position.x = 0
+
+func _on_key_detector_area_entered(area: Area2D) -> void:
+	if area.name == \"key\":
+		open_door()
+		area.queue_free()
+
+func open_door():
+	open.visible = true
+	close.visible = false
+	closed_collision.call_deferred(\"set_disabled\", true)
+
+func reset_door():
+	open.visible = false
+	close.visible = true
+	closed_collision.call_deferred(\"set_disabled\", false)
 "
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wi63m"]
@@ -42,18 +78,25 @@ size = Vector2(32, 1)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_raols"]
 size = Vector2(32, 8)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bw412"]
+size = Vector2(39.993942, 33.004974)
+
 [node name="Door" type="StaticBody2D"]
 script = SubResource("GDScript_wi63m")
-room = Array[NodePath]([NodePath("")])
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Close" type="Sprite2D" parent="."]
 texture = ExtResource("1_54mbb")
 region_enabled = true
 region_rect = Rect2(96, 96, 32, 16)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="Open" type="Sprite2D" parent="."]
+visible = false
+texture = ExtResource("1_54mbb")
+region_enabled = true
+region_rect = Rect2(112, 80, 32, 16)
+
+[node name="ClosedCollision" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_wi63m")
-one_way_collision = true
 one_way_collision_margin = 128.0
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="."]
@@ -62,11 +105,20 @@ shape = SubResource("RectangleShape2D_54mbb")
 one_way_collision = true
 one_way_collision_margin = 128.0
 
-[node name="Area2D" type="Area2D" parent="."]
+[node name="Entered_detector" type="Area2D" parent="."]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Entered_detector"]
 position = Vector2(0, -4)
 shape = SubResource("RectangleShape2D_raols")
 debug_color = Color(0.6754039, 0.30481377, 1, 0.41960785)
 
-[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[node name="Key_detector" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Key_detector"]
+position = Vector2(-0.46445477, 12.005271)
+rotation = 1.5653322
+shape = SubResource("RectangleShape2D_bw412")
+debug_color = Color(0.9457026, 5.390644e-06, 0.59352475, 0.41960785)
+
+[connection signal="body_entered" from="Entered_detector" to="." method="_on_area_2d_body_entered"]
+[connection signal="area_entered" from="Key_detector" to="." method="_on_key_detector_area_entered"]

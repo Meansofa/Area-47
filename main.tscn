@@ -1,12 +1,15 @@
-[gd_scene load_steps=30 format=3 uid="uid://d1e5ntx366pji"]
+[gd_scene load_steps=36 format=3 uid="uid://d1e5ntx366pji"]
 
 [ext_resource type="Texture2D" uid="uid://cm5gmhdmgxaka" path="res://Art/generic_char_v0.2/png/green/char_green_1.png" id="1_0xm2m"]
 [ext_resource type="Script" uid="uid://bsghx20ktlype" path="res://Scripts/player.gd" id="1_1bvp3"]
+[ext_resource type="Script" uid="uid://bj1ecktewvckp" path="res://Scripts/game_manager.gd" id="1_4c57u"]
 [ext_resource type="Script" uid="uid://4vorhd28vd4o" path="res://Scripts/camera_2d.gd" id="1_5vw27"]
 [ext_resource type="Texture2D" uid="uid://b4dhrl6wvemdj" path="res://Art/horizontalSlash.png" id="2_h2yge"]
 [ext_resource type="Script" uid="uid://dmlev6nqamc1" path="res://addons/touch_screen_joystick/touch_screen_joystick.gd" id="4_lquwl"]
 [ext_resource type="PackedScene" uid="uid://bgmf4j8ncsqqy" path="res://Scenes/rooms.tscn" id="6_7mycd"]
 [ext_resource type="Texture2D" uid="uid://b8611414w3upx" path="res://Art/2D Pixel Dungeon Asset Pack/character and tileset/Dungeon_Tileset.png" id="7_272bh"]
+[ext_resource type="Texture2D" uid="uid://cdac0mabqfm3y" path="res://Art/Shield.png" id="8_5vw27"]
+[ext_resource type="Theme" uid="uid://bkr456rqh2rwc" path="res://Art/Themes/main.tres" id="8_kek77"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1bvp3"]
 size = Vector2(12, 22)
@@ -145,32 +148,87 @@ animations = [{
 }],
 "loop": false,
 "name": &"shield",
-"speed": 5.0
+"speed": 10.0
 }]
 
 [sub_resource type="GDScript" id="GDScript_d13ii"]
 resource_name = "HorizontalSlash"
 script/source = "extends Area2D
 
+@onready var game_manager = get_tree().root.get_node(\"Main\")
 @onready var horizontal_slash: Sprite2D = $HorizontalSlash
+@export var player: Node2D
+@export var speed: float = 200.0
+@export var margin: float = 100.0   # how far outside the screen to spawn
+@export var cooldown: float   # reposition every 3 seconds
 
-var speed = 1000
-var velocity = Vector2.ZERO
+var velocity: Vector2 = Vector2.ZERO
+var cooldown_timer: float = 0.0
 
-func _ready():
-	var player = get_node(\"../Player\")
-	var dir = (player.global_position - global_position).normalized()
+func _ready() -> void:
+	randomize()
 	
-	velocity = dir * speed
-	
-	# Flip sprite depending on relative position
-	if player.global_position.x < global_position.x:
-		horizontal_slash.flip_h = false   # facing left
-	else:
-		horizontal_slash.flip_h = true    # facing right
+	game_manager.connect(\"room_number_changed\", _change_cooldown)
+	_change_cooldown(game_manager.room_number)
 
-func _process(delta):
+	_reposition_and_fire()
+
+func _change_cooldown(room_number):
+	var start = 30.0
+	var end = 10.0
+	var t = clamp(float(room_number) / 50.0, 0.0, 1.0) # 0 at room 1, 1 at room 50
+	cooldown = lerp(start, end, t) #Now max value of cooldown depends on room number(higher room number lower cooldown)
+	#print(\"cooldown: \", cooldown)
+
+
+func _process(delta: float) -> void:
+	# Move the slash
 	position += velocity * delta
+
+	# Countdown until next reposition
+	cooldown_timer -= delta
+	#print(\"cooldown_timer: \", cooldown_timer)
+	if cooldown_timer <= 0:
+		cooldown_timer = randf_range(15.0, cooldown) #Randomize cooldown timer based on the max cooldown
+		_reposition_and_fire()
+
+func _reposition_and_fire() -> void:
+	if not player:
+		return
+
+	# Get viewport rect centered on player
+	var viewport_rect = get_viewport().get_visible_rect()
+	var rect = Rect2(
+		player.global_position - viewport_rect.size / 2,
+		viewport_rect.size
+	)
+
+	# Pick a random side (top, bottom, left, right)
+	var side = randi() % 4
+	#var side = 2
+	var pos: Vector2
+	match side:
+		0: # Top
+			pos = Vector2(randf_range(rect.position.x, rect.end.x), rect.position.y - margin)
+			scale = Vector2(-1, -1)
+		1: # Bottom
+			pos = Vector2(randf_range(rect.position.x, rect.end.x), rect.end.y + margin)
+			scale = Vector2(-1, -1)
+		2: # Left
+			scale = Vector2(-1, 1)
+			pos = Vector2(rect.position.x - margin, randf_range(rect.position.y, rect.end.y))
+		3: # Right
+			pos = Vector2(rect.end.x + margin, randf_range(rect.position.y, rect.end.y))
+			scale = Vector2(-1, -1)
+
+	global_position = pos
+
+	# Aim at player
+	var dir = (player.global_position - global_position).normalized()
+	velocity = dir * speed
+
+	# Flip sprite depending on relative position
+	look_at(player.position)
 "
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1u8w0"]
@@ -180,10 +238,55 @@ size = Vector2(104, 53)
 atlas = ExtResource("7_272bh")
 region = Rect2(144, 160, 16, 16)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kek77"]
+bg_color = Color(0, 0, 0, 0.1882353)
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+corner_radius_bottom_left = 100
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d13ii"]
+atlas = ExtResource("8_5vw27")
+region = Rect2(-16, -16, 128, 131.5)
+
+[sub_resource type="GDScript" id="GDScript_kek77"]
+resource_name = "shield_button"
+script/source = "extends TextureButton
+
+@export var cooldown_time: float = 2.0
+@onready var cooldown: TextureProgressBar = $Cooldown
+
+var cooldown_active: bool = false
+var cooldown_timer: float = 0.0
+
+func _ready() -> void:
+	cooldown.value = 0
+
+func _process(delta: float) -> void:
+	if cooldown_active:
+		cooldown_timer -= delta
+		cooldown.value = cooldown_timer / cooldown_time * 100.0
+		if cooldown_timer <= 0:
+			# Cooldown finished
+			cooldown_active = false
+			disabled = false
+
+func _on_pressed() -> void:
+	if cooldown_active:
+		return # Ignore if still cooling down
+
+	# Trigger shield ability here
+	disabled = true
+	cooldown_active = true
+	cooldown_timer = cooldown_time
+	cooldown.value = 1.0
+"
+
 [node name="Main" type="Node2D"]
+script = ExtResource("1_4c57u")
 
 [node name="Camera2D" type="Camera2D" parent="."]
-position = Vector2(104, -59)
+position = Vector2(175, -69)
 zoom = Vector2(1.5, 1.5)
 limit_left = 0
 limit_top = -640
@@ -191,12 +294,14 @@ limit_right = 360
 limit_bottom = 0
 position_smoothing_enabled = true
 rotation_smoothing_enabled = true
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
 script = ExtResource("1_5vw27")
 player_path = NodePath("../Player")
 
 [node name="Player" type="CharacterBody2D" parent="." node_paths=PackedStringArray("joystick") groups=["Player"]]
 z_index = 1
-position = Vector2(104, -59)
+position = Vector2(175, -69)
 script = ExtResource("1_1bvp3")
 joystick = NodePath("../CanvasLayer/Control/TouchScreenJoystick")
 
@@ -206,23 +311,31 @@ shape = SubResource("RectangleShape2D_1bvp3")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" groups=["Player"]]
 sprite_frames = SubResource("SpriteFrames_ryguw")
-animation = &"run"
+animation = &"shield"
 autoplay = "default"
 
 [node name="RemoteTransform2D" type="RemoteTransform2D" parent="Player"]
 remote_path = NodePath("../../Camera2D")
 
-[node name="HorizontalSlash" type="Area2D" parent="."]
-position = Vector2(636, -140)
+[node name="HorizontalSlash" type="Area2D" parent="." node_paths=PackedStringArray("player")]
+z_index = 100
+position = Vector2(275, -218)
+scale = Vector2(-1, -1)
 script = SubResource("GDScript_d13ii")
+player = NodePath("../Player")
 
 [node name="HorizontalSlash" type="Sprite2D" parent="HorizontalSlash"]
+position = Vector2(48, 6)
 texture = ExtResource("2_h2yge")
-offset = Vector2(51, 1)
+offset = Vector2(3, -5)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HorizontalSlash"]
+position = Vector2(48, 6)
 shape = SubResource("RectangleShape2D_1u8w0")
 debug_color = Color(0.98338693, 0, 0.35783058, 0.41960785)
+
+[node name="Timer" type="Timer" parent="HorizontalSlash"]
+autostart = true
 
 [node name="Room" parent="." instance=ExtResource("6_7mycd")]
 
@@ -236,21 +349,26 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/Control"]
+[node name="Inventory" type="PanelContainer" parent="CanvasLayer/Control"]
+custom_minimum_size = Vector2(64, 64)
 layout_mode = 1
-anchors_preset = 1
+anchors_preset = 6
 anchor_left = 1.0
+anchor_top = 0.5
 anchor_right = 1.0
-offset_left = -40.0
-offset_bottom = 40.0
+anchor_bottom = 0.5
+offset_left = -16.0
+offset_top = -8.0
+offset_bottom = 8.0
 grow_horizontal = 0
+grow_vertical = 2
 
-[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Control/PanelContainer"]
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Control/Inventory"]
 layout_mode = 2
 texture = SubResource("AtlasTexture_ryguw")
 
 [node name="TouchScreenJoystick" type="Control" parent="CanvasLayer/Control"]
-self_modulate = Color(1, 0.7764706, 0.9843137, 0.34117648)
+self_modulate = Color(1, 1, 1, 0.4117647)
 custom_minimum_size = Vector2(160, 160)
 layout_mode = 1
 anchors_preset = 2
@@ -265,3 +383,42 @@ pivot_offset = Vector2(79, 80)
 script = ExtResource("4_lquwl")
 base_radius = 60.0
 knob_radius = 30.0
+
+[node name="PanelContainer2" type="PanelContainer" parent="CanvasLayer/Control"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -113.0
+offset_top = -130.0
+offset_right = -17.0
+offset_bottom = -34.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+theme = ExtResource("8_kek77")
+theme_override_styles/panel = SubResource("StyleBoxFlat_kek77")
+
+[node name="Shield Button" type="TextureButton" parent="CanvasLayer/Control/PanelContainer2"]
+self_modulate = Color(1, 1, 1, 0.6901961)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("8_5vw27")
+texture_pressed = SubResource("AtlasTexture_d13ii")
+script = SubResource("GDScript_kek77")
+
+[node name="Cooldown" type="TextureProgressBar" parent="CanvasLayer/Control/PanelContainer2/Shield Button"]
+self_modulate = Color(1, 0, 0, 0.5137255)
+layout_mode = 0
+offset_right = 96.0
+offset_bottom = 94.0
+mouse_filter = 2
+value = 50.0
+fill_mode = 5
+texture_progress = ExtResource("8_5vw27")
+
+[connection signal="pressed" from="CanvasLayer/Control/PanelContainer2/Shield Button" to="Player" method="_on_shield_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/Control/PanelContainer2/Shield Button" to="CanvasLayer/Control/PanelContainer2/Shield Button" method="_on_pressed"]

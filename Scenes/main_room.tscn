@@ -1,5 +1,6 @@
-[gd_scene load_steps=6 format=4 uid="uid://8f2ujmkkl4y7"]
+[gd_scene load_steps=7 format=4 uid="uid://8f2ujmkkl4y7"]
 
+[ext_resource type="Script" uid="uid://c2607m5m3j3y3" path="res://Scripts/main_room.gd" id="1_giuuk"]
 [ext_resource type="TileSet" uid="uid://cq5jqomf7p2pm" path="res://Scenes/tilemap.tres" id="1_raols"]
 [ext_resource type="Texture2D" uid="uid://b8611414w3upx" path="res://Art/2D Pixel Dungeon Asset Pack/character and tileset/Dungeon_Tileset.png" id="1_xxo5l"]
 [ext_resource type="PackedScene" uid="uid://cohdhckequlwv" path="res://Scenes/Objects/door.tscn" id="2_b2wh1"]
@@ -11,6 +12,7 @@ size = Vector2(32, 16)
 size = Vector2(32, 1)
 
 [node name="room" type="Node2D" groups=["room"]]
+script = ExtResource("1_giuuk")
 
 [node name="Dirt" type="TileMapLayer" parent="."]
 z_index = -100

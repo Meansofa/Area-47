@@ -13,6 +13,11 @@ extends StaticBody2D
 @onready var close: Sprite2D = $Close
 @onready var e: RichTextLabel = $E
 
+const key_scene = preload(\"uid://dorl7g4q35u11\")
+
+var player : CharacterBody2D
+var has_key : bool = false #turns true if it gets picked against all other chests(see Room.tscn and check the \"Object\" TileMapLayer node script
+
 func _input(event: InputEvent) -> void:
 	if Input.is_key_pressed(KEY_E) and e.visible:
 		open_chest()
@@ -24,6 +29,7 @@ func _ready() -> void:
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body.is_in_group(\"Player\"):
+		player = body
 		if close.visible:
 			e.visible = true
 		else:
@@ -37,6 +43,19 @@ func open_chest():
 	close.visible = false
 	open.visible = true
 	e.visible = false
+	
+	if has_key:
+		var key = key_scene.instantiate()
+		key.position = self.global_position
+		
+		player.add_child(key)
+		key.start_following(player)
+
+#called 
+func reset():
+	close.visible = true
+	open.visible = false
+	has_key = false
 "
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bagqn"]
@@ -45,7 +64,7 @@ size = Vector2(12, 12)
 [sub_resource type="CircleShape2D" id="CircleShape2D_xvtkw"]
 radius = 33.01515
 
-[node name="Chest" type="StaticBody2D"]
+[node name="Chest" type="StaticBody2D" groups=["Chest"]]
 script = SubResource("GDScript_qm5jc")
 
 [node name="Close" type="Sprite2D" parent="."]
