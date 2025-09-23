@@ -3,7 +3,7 @@ extends CharacterBody2D
 @onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
 
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
-@export var speed: float = 200.0
+@export var speed: float = 100.0
 @export var joystick : TouchScreenJoystick
 
 var is_shielding: bool = false
@@ -36,7 +36,7 @@ func _physics_process(_delta: float) -> void:
 	move_and_slide()
 
 
-func _on_shield_button_pressed() -> void:
+func _on_shield_pressed() -> void:
 	is_shielding = true
 	collision_shape_2d.set_deferred("disabled", true)
 	collision_shape_2d.set_deferred("visible", false)
@@ -49,3 +49,6 @@ func _on_shield_button_pressed() -> void:
 	collision_shape_2d.set_deferred("visible", true)
 	is_shielding = false
 	
+
+func _dead():
+	set_physics_process(false)

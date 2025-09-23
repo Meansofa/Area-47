@@ -1,71 +1,19 @@
-[gd_scene load_steps=7 format=3 uid="uid://husns6fgcfdl"]
+[gd_scene load_steps=8 format=3 uid="uid://husns6fgcfdl"]
 
 [ext_resource type="Texture2D" uid="uid://b8611414w3upx" path="res://Art/2D Pixel Dungeon Asset Pack/character and tileset/Dungeon_Tileset.png" id="1_7p1hd"]
+[ext_resource type="Script" uid="uid://dpacu3sfou5w4" path="res://Scripts/chest.gd" id="1_e2yg2"]
 [ext_resource type="Theme" uid="uid://bkr456rqh2rwc" path="res://Art/Themes/main.tres" id="2_najnx"]
 [ext_resource type="RichTextEffect" uid="uid://bddyoos2c5fhk" path="res://Art/RichText/wave.tres" id="3_ddwwk"]
-
-[sub_resource type="GDScript" id="GDScript_qm5jc"]
-resource_name = "Chest"
-script/source = "@tool
-extends StaticBody2D
-
-@onready var open: Sprite2D = $Open
-@onready var close: Sprite2D = $Close
-@onready var e: RichTextLabel = $E
-
-const key_scene = preload(\"uid://dorl7g4q35u11\")
-
-var player : CharacterBody2D
-var has_key : bool = false #turns true if it gets picked against all other chests(see Room.tscn and check the \"Object\" TileMapLayer node script
-
-func _input(event: InputEvent) -> void:
-	if Input.is_key_pressed(KEY_E) and e.visible:
-		open_chest()
-
-func _ready() -> void:
-	e.visible = false
-	open.visible = false
-	close.visible = true
-
-func _on_area_2d_body_entered(body: Node2D) -> void:
-	if body.is_in_group(\"Player\"):
-		player = body
-		if close.visible:
-			e.visible = true
-		else:
-			e.visible = false
-
-func _on_area_2d_body_exited(body: Node2D) -> void:
-	if body.is_in_group(\"Player\"):
-		e.visible = false
-	
-func open_chest():
-	close.visible = false
-	open.visible = true
-	e.visible = false
-	
-	if has_key:
-		var key = key_scene.instantiate()
-		key.position = self.global_position
-		
-		player.add_child(key)
-		key.start_following(player)
-
-#called 
-func reset():
-	close.visible = true
-	open.visible = false
-	has_key = false
-"
+[ext_resource type="Texture2D" uid="uid://de3cdpjtk1hv2" path="res://Art/Catacombs/interact.png" id="5_o3y3u"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bagqn"]
 size = Vector2(12, 12)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_xvtkw"]
-radius = 33.01515
+radius = 19.026299
 
 [node name="Chest" type="StaticBody2D" groups=["Chest"]]
-script = SubResource("GDScript_qm5jc")
+script = ExtResource("1_e2yg2")
 
 [node name="Close" type="Sprite2D" parent="."]
 texture = ExtResource("1_7p1hd")
@@ -81,7 +29,7 @@ region_rect = Rect2(32, 144, 16, 16)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_bagqn")
 
-[node name="Area2D" type="Area2D" parent="."]
+[node name="Area2D" type="Area2D" parent="." groups=["Chest"]]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
 shape = SubResource("CircleShape2D_xvtkw")
@@ -90,11 +38,13 @@ debug_color = Color(0.6971458, 0.49279982, 0, 0.41960785)
 [node name="E" type="RichTextLabel" parent="."]
 visible = false
 z_index = 100
-offset_left = -4.0
-offset_top = -27.0
-offset_right = 5.0
-offset_bottom = -4.0
+offset_left = -6.0
+offset_top = -36.0
+offset_right = 6.0
+offset_bottom = -2.0
 theme = ExtResource("2_najnx")
+theme_override_colors/default_color = Color(1, 1, 0, 1)
+theme_override_font_sizes/normal_font_size = 32
 bbcode_enabled = true
 text = "[wave]E"
 fit_content = true
@@ -102,6 +52,20 @@ scroll_active = false
 autowrap_mode = 0
 vertical_alignment = 1
 custom_effects = [ExtResource("3_ddwwk")]
+
+[node name="interact" type="Sprite2D" parent="."]
+visible = false
+self_modulate = Color(1, 1, 1, 0.22745098)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("5_o3y3u")
+
+[node name="interact" type="PointLight2D" parent="interact"]
+position = Vector2(0, -4.768371e-06)
+scale = Vector2(0.99999994, 0.99999994)
+color = Color(1, 0.61960787, 0, 1)
+energy = 16.0
+blend_mode = 2
+texture = ExtResource("5_o3y3u")
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]

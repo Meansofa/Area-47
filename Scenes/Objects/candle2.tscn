@@ -1,0 +1,23 @@
+[gd_scene load_steps=5 format=3 uid="uid://0aokl6kxew2"]
+
+[ext_resource type="PackedScene" uid="uid://dxx66cvu4l46m" path="res://Scenes/Objects/candle.tscn" id="1_kbbt0"]
+[ext_resource type="Texture2D" uid="uid://cyrbgafsoxh8" path="res://Art/Catacombs/candleB_02.png" id="2_lgmmw"]
+[ext_resource type="Texture2D" uid="uid://dixtfg5x0cbn0" path="res://Art/Catacombs/candleB_03.png" id="3_irr47"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_svhuk"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_lgmmw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_irr47")
+}],
+"loop": true,
+"name": &"default",
+"speed": 2.0
+}]
+
+[node name="candle" instance=ExtResource("1_kbbt0")]
+sprite_frames = SubResource("SpriteFrames_svhuk")
+frame_progress = 0.9310512

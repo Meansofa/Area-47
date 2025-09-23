@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dtmiqnn0rr2h6"
+path="res://.godot/imported/Dinosaurs Sounds.mp3-bd43dd6394e0e8ba421a2bf9b31ffac7.mp3str"
+
+[deps]
+
+source_file="res://Art/Music/Dinosaurs Sounds.mp3"
+dest_files=["res://.godot/imported/Dinosaurs Sounds.mp3-bd43dd6394e0e8ba421a2bf9b31ffac7.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,7 +1,9 @@
-[gd_resource type="Theme" load_steps=2 format=3 uid="uid://bkr456rqh2rwc"]
+[gd_resource type="Theme" load_steps=3 format=3 uid="uid://bkr456rqh2rwc"]
 
-[ext_resource type="FontFile" uid="uid://bu2jrhthyq306" path="res://Art/KiwiSoda.ttf" id="1_omxv1"]
+[ext_resource type="FontFile" uid="uid://bsvtvotqu0nqi" path="res://Art/Alkhemikal.ttf" id="1_cu30u"]
+[ext_resource type="FontFile" uid="uid://cygd6kju3nb1a" path="res://Art/Pixeland.ttf" id="1_omxv1"]
 
 [resource]
 Button/colors/icon_normal_color = Color(0.9841835, 0, 0.4299745, 1)
+RichTextLabel/fonts/bold_font = ExtResource("1_cu30u")
 RichTextLabel/fonts/normal_font = ExtResource("1_omxv1")

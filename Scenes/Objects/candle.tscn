@@ -1,0 +1,53 @@
+[gd_scene load_steps=8 format=3 uid="uid://dxx66cvu4l46m"]
+
+[ext_resource type="Texture2D" uid="uid://cjelddjyqjnsv" path="res://Art/Catacombs/candleA_01.png" id="1_wuyqe"]
+[ext_resource type="Texture2D" uid="uid://b703px35bbxk0" path="res://Art/Catacombs/candleA_04.png" id="2_rtrap"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_skdsd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_wuyqe")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_rtrap")
+}],
+"loop": true,
+"name": &"default",
+"speed": 2.0
+}]
+
+[sub_resource type="Gradient" id="Gradient_atk4k"]
+offsets = PackedFloat32Array(0.053333335, 0.13333334, 0.91333336)
+colors = PackedColorArray(1, 0.49803922, 0, 1, 1, 0.37254903, 0, 1, 1, 1, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_tyy58"]
+gradient = SubResource("Gradient_atk4k")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.817757, 0.1635514)
+
+[sub_resource type="Gradient" id="Gradient_ddkbu"]
+offsets = PackedFloat32Array(1)
+colors = PackedColorArray(0.38701832, 0.15534994, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_omcxh"]
+gradient = SubResource("Gradient_ddkbu")
+width = 192
+height = 192
+
+[node name="candle" type="AnimatedSprite2D"]
+sprite_frames = SubResource("SpriteFrames_skdsd")
+autoplay = "default"
+frame = 1
+frame_progress = 0.93977046
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+texture = SubResource("GradientTexture2D_tyy58")
+
+[node name="Icon" type="Sprite2D" parent="."]
+visible = false
+z_index = -2
+texture = SubResource("GradientTexture2D_omcxh")

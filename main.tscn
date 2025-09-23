@@ -1,4 +1,4 @@
-[gd_scene load_steps=36 format=3 uid="uid://d1e5ntx366pji"]
+[gd_scene load_steps=42 format=3 uid="uid://d1e5ntx366pji"]
 
 [ext_resource type="Texture2D" uid="uid://cm5gmhdmgxaka" path="res://Art/generic_char_v0.2/png/green/char_green_1.png" id="1_0xm2m"]
 [ext_resource type="Script" uid="uid://bsghx20ktlype" path="res://Scripts/player.gd" id="1_1bvp3"]
@@ -7,12 +7,13 @@
 [ext_resource type="Texture2D" uid="uid://b4dhrl6wvemdj" path="res://Art/horizontalSlash.png" id="2_h2yge"]
 [ext_resource type="Script" uid="uid://dmlev6nqamc1" path="res://addons/touch_screen_joystick/touch_screen_joystick.gd" id="4_lquwl"]
 [ext_resource type="PackedScene" uid="uid://bgmf4j8ncsqqy" path="res://Scenes/rooms.tscn" id="6_7mycd"]
-[ext_resource type="Texture2D" uid="uid://b8611414w3upx" path="res://Art/2D Pixel Dungeon Asset Pack/character and tileset/Dungeon_Tileset.png" id="7_272bh"]
 [ext_resource type="Texture2D" uid="uid://cdac0mabqfm3y" path="res://Art/Shield.png" id="8_5vw27"]
-[ext_resource type="Theme" uid="uid://bkr456rqh2rwc" path="res://Art/Themes/main.tres" id="8_kek77"]
+[ext_resource type="AudioStream" uid="uid://bvx0k2d1g6j43" path="res://Art/Music/Real T-Rex Sounds.mp3" id="10_4c57u"]
+[ext_resource type="Texture2D" uid="uid://de3cdpjtk1hv2" path="res://Art/Catacombs/interact.png" id="10_dg77c"]
+[ext_resource type="Script" uid="uid://bybwgli3v218" path="res://Scripts/audio_manager.gd" id="11_efxa6"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1bvp3"]
-size = Vector2(12, 22)
+size = Vector2(12, 20)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_lquwl"]
 atlas = ExtResource("1_0xm2m")
@@ -151,46 +152,104 @@ animations = [{
 "speed": 10.0
 }]
 
+[sub_resource type="GDScript" id="GDScript_ycdy4"]
+resource_name = "ChestDetector"
+script/source = "extends Area2D
+
+#@export var interact: TextureButton
+
+var nearby_chests: Array[Area2D] = []
+
+#func _ready() -> void:
+	#interact.disabled = true
+
+func _on_area_entered(area: Area2D) -> void:
+	if area.is_in_group(\"Chest\"):
+		#print(\"_on_area_entered\")
+		#interact.disabled = false
+		nearby_chests.append(area)
+
+func _on_area_exited(area: Area2D) -> void:
+	if area.is_in_group(\"Chest\"):
+		#print(\"_on_area_exited\")
+		nearby_chests.erase(area)
+		#if nearby_chests.is_empty():
+			#interact.disabled = true
+
+func _on_interact_pressed() -> void:
+	if nearby_chests.size() > 0:
+		# Example: open the *closest* chest
+		var closest = nearby_chests[0]
+		var min_dist = global_position.distance_to(closest.global_position)
+		for chest in nearby_chests:
+			var d = global_position.distance_to(chest.global_position)
+			if d < min_dist:
+				closest = chest
+				min_dist = d
+		closest.get_parent().open_chest()
+		nearby_chests.erase(closest)
+	#if nearby_chests.is_empty():
+		#interact.disabled = true
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ycdy4"]
+size = Vector2(18, 24)
+
 [sub_resource type="GDScript" id="GDScript_d13ii"]
 resource_name = "HorizontalSlash"
 script/source = "extends Area2D
 
 @onready var game_manager = get_tree().root.get_node(\"Main\")
+@onready var audio_manager: Node = $\"../AudioManager\"
 @onready var horizontal_slash: Sprite2D = $HorizontalSlash
 @export var player: Node2D
 @export var speed: float = 200.0
 @export var margin: float = 100.0   # how far outside the screen to spawn
 @export var cooldown: float   # reposition every 3 seconds
 
+const DINOSAURS_SOUNDS = preload(\"uid://dtmiqnn0rr2h6\")
+
 var velocity: Vector2 = Vector2.ZERO
-var cooldown_timer: float = 0.0
+var cooldown_timer: float = randf_range(15.0, cooldown)
+var is_music_playing : bool
+var start_hunting : bool
 
 func _ready() -> void:
+	await get_tree().process_frame
 	randomize()
 	
 	game_manager.connect(\"room_number_changed\", _change_cooldown)
-	_change_cooldown(game_manager.room_number)
 
-	_reposition_and_fire()
 
 func _change_cooldown(room_number):
-	var start = 30.0
+	var start = 40.0
 	var end = 10.0
 	var t = clamp(float(room_number) / 50.0, 0.0, 1.0) # 0 at room 1, 1 at room 50
 	cooldown = lerp(start, end, t) #Now max value of cooldown depends on room number(higher room number lower cooldown)
-	#print(\"cooldown: \", cooldown)
+	#print(\"cooldown: \", cooldown, \" | t: \", t)
+	if not start_hunting and room_number > 1:
+		start_hunting = true
+		cooldown_timer = randf_range(20.0, cooldown)
 
 
 func _process(delta: float) -> void:
+	if not start_hunting:
+		return
 	# Move the slash
 	position += velocity * delta
 
 	# Countdown until next reposition
 	cooldown_timer -= delta
 	#print(\"cooldown_timer: \", cooldown_timer)
+		
 	if cooldown_timer <= 0:
-		cooldown_timer = randf_range(15.0, cooldown) #Randomize cooldown timer based on the max cooldown
+		is_music_playing = false
+		cooldown_timer = randf_range(20.0, cooldown) #Randomize cooldown timer based on the max cooldown
 		_reposition_and_fire()
+	elif not is_music_playing and cooldown_timer <= 10:
+		is_music_playing = true
+		audio_manager._play_from_until(DINOSAURS_SOUNDS, 0.0, 58, 78)
+
 
 func _reposition_and_fire() -> void:
 	if not player:
@@ -229,29 +288,47 @@ func _reposition_and_fire() -> void:
 
 	# Flip sprite depending on relative position
 	look_at(player.position)
+
+
+func _on_body_entered(body: Node2D) -> void:
+	if body.is_in_group(\"Player\"):
+		body.set_deferred(\"visible\", false)
+		body._dead()
 "
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1u8w0"]
-size = Vector2(104, 53)
+size = Vector2(48, 53)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_ryguw"]
-atlas = ExtResource("7_272bh")
-region = Rect2(144, 160, 16, 16)
+[sub_resource type="Gradient" id="Gradient_dg77c"]
+offsets = PackedFloat32Array(0.38, 0.45333335, 0.85333335)
+colors = PackedColorArray(0.7921569, 0, 0, 1, 1, 0, 0, 1, 1, 0.44705883, 0, 0)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kek77"]
-bg_color = Color(0, 0, 0, 0.1882353)
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ycdy4"]
+gradient = SubResource("Gradient_dg77c")
+width = 192
+height = 192
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.817757, 0.1635514)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ycdy4"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ycdy4"]
+bg_color = Color(0, 0, 0, 0.39215687)
 corner_radius_top_left = 100
 corner_radius_top_right = 100
 corner_radius_bottom_right = 100
 corner_radius_bottom_left = 100
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_d13ii"]
-atlas = ExtResource("8_5vw27")
-region = Rect2(-16, -16, 128, 131.5)
+[sub_resource type="AtlasTexture" id="AtlasTexture_1u8w0"]
+atlas = ExtResource("10_dg77c")
+region = Rect2(0, -22.5, 85, 86.5)
 
-[sub_resource type="GDScript" id="GDScript_kek77"]
-resource_name = "shield_button"
-script/source = "extends TextureButton
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_efxa6"]
+
+[sub_resource type="GDScript" id="GDScript_dg77c"]
+resource_name = "Shield_butto"
+script/source = "extends TouchScreenButton
 
 @export var cooldown_time: float = 2.0
 @onready var cooldown: TextureProgressBar = $Cooldown
@@ -269,14 +346,12 @@ func _process(delta: float) -> void:
 		if cooldown_timer <= 0:
 			# Cooldown finished
 			cooldown_active = false
-			disabled = false
 
 func _on_pressed() -> void:
 	if cooldown_active:
 		return # Ignore if still cooling down
 
 	# Trigger shield ability here
-	disabled = true
 	cooldown_active = true
 	cooldown_timer = cooldown_time
 	cooldown.value = 1.0
@@ -292,7 +367,9 @@ limit_left = 0
 limit_top = -640
 limit_right = 360
 limit_bottom = 0
+limit_smoothed = true
 position_smoothing_enabled = true
+position_smoothing_speed = 2.0
 rotation_smoothing_enabled = true
 drag_horizontal_enabled = true
 drag_vertical_enabled = true
@@ -306,7 +383,7 @@ script = ExtResource("1_1bvp3")
 joystick = NodePath("../CanvasLayer/Control/TouchScreenJoystick")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
-position = Vector2(0, 17)
+position = Vector2(0, 16)
 shape = SubResource("RectangleShape2D_1bvp3")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" groups=["Player"]]
@@ -317,12 +394,21 @@ autoplay = "default"
 [node name="RemoteTransform2D" type="RemoteTransform2D" parent="Player"]
 remote_path = NodePath("../../Camera2D")
 
+[node name="ChestDetector" type="Area2D" parent="Player"]
+script = SubResource("GDScript_ycdy4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/ChestDetector"]
+position = Vector2(-2, 17)
+shape = SubResource("RectangleShape2D_ycdy4")
+debug_color = Color(1, 1, 0, 0.41960785)
+
 [node name="HorizontalSlash" type="Area2D" parent="." node_paths=PackedStringArray("player")]
 z_index = 100
-position = Vector2(275, -218)
+position = Vector2(589, -84)
 scale = Vector2(-1, -1)
 script = SubResource("GDScript_d13ii")
 player = NodePath("../Player")
+cooldown = 30.0
 
 [node name="HorizontalSlash" type="Sprite2D" parent="HorizontalSlash"]
 position = Vector2(48, 6)
@@ -330,9 +416,12 @@ texture = ExtResource("2_h2yge")
 offset = Vector2(3, -5)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HorizontalSlash"]
-position = Vector2(48, 6)
+position = Vector2(20, 6)
 shape = SubResource("RectangleShape2D_1u8w0")
 debug_color = Color(0.98338693, 0, 0.35783058, 0.41960785)
+
+[node name="PointLight2D" type="PointLight2D" parent="HorizontalSlash"]
+texture = SubResource("GradientTexture2D_ycdy4")
 
 [node name="Timer" type="Timer" parent="HorizontalSlash"]
 autostart = true
@@ -348,77 +437,83 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-
-[node name="Inventory" type="PanelContainer" parent="CanvasLayer/Control"]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 1
-anchors_preset = 6
-anchor_left = 1.0
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-offset_left = -16.0
-offset_top = -8.0
-offset_bottom = 8.0
-grow_horizontal = 0
-grow_vertical = 2
-
-[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Control/Inventory"]
-layout_mode = 2
-texture = SubResource("AtlasTexture_ryguw")
+mouse_filter = 2
 
 [node name="TouchScreenJoystick" type="Control" parent="CanvasLayer/Control"]
-self_modulate = Color(1, 1, 1, 0.4117647)
+self_modulate = Color(1, 1, 1, 0.2509804)
 custom_minimum_size = Vector2(160, 160)
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_left = 16.0
-offset_top = -98.0
-offset_right = 96.0
-offset_bottom = -18.0
+offset_top = -160.0
+offset_right = 160.0
 grow_vertical = 0
 pivot_offset = Vector2(79, 80)
 script = ExtResource("4_lquwl")
-base_radius = 60.0
-knob_radius = 30.0
+base_radius = 40.0
+knob_radius = 20.0
 
-[node name="PanelContainer2" type="PanelContainer" parent="CanvasLayer/Control"]
+[node name="Controls" type="PanelContainer" parent="CanvasLayer/Control"]
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -113.0
-offset_top = -130.0
-offset_right = -17.0
-offset_bottom = -34.0
+offset_left = -138.0
+offset_top = -191.0
 grow_horizontal = 0
 grow_vertical = 0
 mouse_filter = 2
-theme = ExtResource("8_kek77")
-theme_override_styles/panel = SubResource("StyleBoxFlat_kek77")
+theme_override_styles/panel = SubResource("StyleBoxEmpty_ycdy4")
 
-[node name="Shield Button" type="TextureButton" parent="CanvasLayer/Control/PanelContainer2"]
-self_modulate = Color(1, 1, 1, 0.6901961)
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Control/Controls"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 64
+
+[node name="InteractButton" type="PanelContainer" parent="CanvasLayer/Control/Controls/VBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 4
-size_flags_vertical = 4
-texture_normal = ExtResource("8_5vw27")
-texture_pressed = SubResource("AtlasTexture_d13ii")
-script = SubResource("GDScript_kek77")
+size_flags_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ycdy4")
 
-[node name="Cooldown" type="TextureProgressBar" parent="CanvasLayer/Control/PanelContainer2/Shield Button"]
+[node name="interact" type="TouchScreenButton" parent="CanvasLayer/Control/Controls/VBoxContainer/InteractButton"]
+texture_normal = ExtResource("10_dg77c")
+texture_pressed = SubResource("AtlasTexture_1u8w0")
+action = "interact"
+
+[node name="ShieldButton" type="PanelContainer" parent="CanvasLayer/Control/Controls/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxEmpty_efxa6")
+
+[node name="shield" type="TouchScreenButton" parent="CanvasLayer/Control/Controls/VBoxContainer/ShieldButton"]
+texture_normal = ExtResource("8_5vw27")
+script = SubResource("GDScript_dg77c")
+
+[node name="Cooldown" type="TextureProgressBar" parent="CanvasLayer/Control/Controls/VBoxContainer/ShieldButton/shield"]
 self_modulate = Color(1, 0, 0, 0.5137255)
-layout_mode = 0
 offset_right = 96.0
-offset_bottom = 94.0
+offset_bottom = 96.0
 mouse_filter = 2
 value = 50.0
 fill_mode = 5
 texture_progress = ExtResource("8_5vw27")
 
-[connection signal="pressed" from="CanvasLayer/Control/PanelContainer2/Shield Button" to="Player" method="_on_shield_button_pressed"]
-[connection signal="pressed" from="CanvasLayer/Control/PanelContainer2/Shield Button" to="CanvasLayer/Control/PanelContainer2/Shield Button" method="_on_pressed"]
+[node name="BGmusic" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("10_4c57u")
+autoplay = true
+
+[node name="AudioManager" type="Node" parent="."]
+script = ExtResource("11_efxa6")
+
+[connection signal="area_entered" from="Player/ChestDetector" to="Player/ChestDetector" method="_on_area_entered"]
+[connection signal="area_exited" from="Player/ChestDetector" to="Player/ChestDetector" method="_on_area_exited"]
+[connection signal="body_entered" from="HorizontalSlash" to="HorizontalSlash" method="_on_body_entered"]
+[connection signal="pressed" from="CanvasLayer/Control/Controls/VBoxContainer/InteractButton/interact" to="Player/ChestDetector" method="_on_interact_pressed"]
+[connection signal="pressed" from="CanvasLayer/Control/Controls/VBoxContainer/ShieldButton/shield" to="Player" method="_on_shield_pressed"]
+[connection signal="pressed" from="CanvasLayer/Control/Controls/VBoxContainer/ShieldButton/shield" to="CanvasLayer/Control/Controls/VBoxContainer/ShieldButton/shield" method="_on_pressed"]

@@ -13,6 +13,7 @@ script/source = "extends Area2D
 var player: Node2D
 var following: bool = false
 func _ready():
+	await get_tree().process_frame
 	top_level = true  # makes this node use global coordinates even if parented
 	
 func start_following(p: Node2D) -> void:
