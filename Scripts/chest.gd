@@ -12,9 +12,9 @@ const key_scene = preload("uid://dorl7g4q35u11")
 var player : CharacterBody2D
 var has_key : bool = false #turns true if it gets picked against all other chests(see Room.tscn and check the "Object" TileMapLayer node script
 #
-#func _input(event):
-	#if e.visible and event.is_action_pressed("interact"):
-		#open_chest()
+func _input(event):
+	if interact.visible and event.is_action_pressed("interact"):
+		open_chest()
 
 func _ready() -> void:
 	await get_tree().process_frame

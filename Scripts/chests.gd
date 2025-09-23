@@ -6,7 +6,7 @@ func _ready():
 		assign_key_to_random_chest()
 
 func assign_key_to_random_chest():
-	print("Choosing Chestwa")
+	print("Choosing Chest for: ", get_parent().name)
 	var chest_group = get_tree().get_nodes_in_group("Chest")
 	var chests : Array
 	

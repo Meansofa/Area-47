@@ -20,6 +20,7 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 
 func teleport_room():
 	var random_room = get_random_room()
+	print("random_room: ", random_room.name)
 	random_room.reset_room()
 
 	var viewport_height = 640
@@ -30,11 +31,12 @@ func get_random_room() -> Node:
 	var rooms: Array = []
 	for room in get_parent().get_parent().get_children():
 		if room != get_parent() and room.is_in_group("room"):
-			if special_room_number(room):
-				return room
-			if one_time_room(room): #skip special rooms since they were already used
+			if skip_room(room):
 				continue
-			rooms.append(room)
+			if str(room.name).is_valid_int():
+				rooms.append(room)
+			elif special_room_number(room):
+				return room
 	
 	if rooms.is_empty():
 		return null
@@ -42,17 +44,23 @@ func get_random_room() -> Node:
 
 #Check if the player is in a special room designed for that room_number
 func special_room_number(room) -> bool:
-	if int(room.name) == game_manager.room_number:
+	if str(room.name).contains(str(game_manager.room_number)):
+		print("room.name.contains(game_manager.room_number)")
 		return true
 
 	#room.name == str(Variables.room_number): #The room must have the node name of just a numer
 	return false
 
-func one_time_room(room) -> bool:
-	match int(room.name):
-		1: return true
-		2: return true
-		_: return false
+#if room should be skipped return true, else false
+func skip_room(room) -> bool:
+	if int(room.name) == 0: return true #0 is a default unaltered room for easy room startup
+	
+	#check if player can play hard rooms
+	if int(room.name) >= 8: #8 and up are hard rooms
+		return not game_manager.room_number > 10 #only unlocked after reaching level 10, return true(skip) if not more than level 10
+		
+	return false
+
 
 func _on_key_detector_area_entered(area: Area2D) -> void:
 	if area.name == "key":

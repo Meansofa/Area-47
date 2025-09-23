@@ -1,4 +1,4 @@
-[gd_scene load_steps=42 format=3 uid="uid://d1e5ntx366pji"]
+[gd_scene load_steps=65 format=3 uid="uid://d1e5ntx366pji"]
 
 [ext_resource type="Texture2D" uid="uid://cm5gmhdmgxaka" path="res://Art/generic_char_v0.2/png/green/char_green_1.png" id="1_0xm2m"]
 [ext_resource type="Script" uid="uid://bsghx20ktlype" path="res://Scripts/player.gd" id="1_1bvp3"]
@@ -10,10 +10,61 @@
 [ext_resource type="Texture2D" uid="uid://cdac0mabqfm3y" path="res://Art/Shield.png" id="8_5vw27"]
 [ext_resource type="AudioStream" uid="uid://bvx0k2d1g6j43" path="res://Art/Music/Real T-Rex Sounds.mp3" id="10_4c57u"]
 [ext_resource type="Texture2D" uid="uid://de3cdpjtk1hv2" path="res://Art/Catacombs/interact.png" id="10_dg77c"]
+[ext_resource type="Material" uid="uid://cm6p3hx8dagj5" path="res://Art/Themes/text_blend.tres" id="10_ycdy4"]
 [ext_resource type="Script" uid="uid://bybwgli3v218" path="res://Scripts/audio_manager.gd" id="11_efxa6"]
+[ext_resource type="Theme" uid="uid://bkr456rqh2rwc" path="res://Art/Themes/main.tres" id="11_w48qg"]
+[ext_resource type="Texture2D" uid="uid://dax71vahnnf6x" path="res://Art/blood_screen4.png" id="12_w48qg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1bvp3"]
 size = Vector2(12, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ryguw"]
+atlas = ExtResource("1_0xm2m")
+region = Rect2(0, 336, 56, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d13ii"]
+atlas = ExtResource("1_0xm2m")
+region = Rect2(56, 336, 56, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0odxb"]
+atlas = ExtResource("1_0xm2m")
+region = Rect2(112, 336, 56, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lswn8"]
+atlas = ExtResource("1_0xm2m")
+region = Rect2(168, 336, 56, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a6jrf"]
+atlas = ExtResource("1_0xm2m")
+region = Rect2(224, 336, 56, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xuqvo"]
+atlas = ExtResource("1_0xm2m")
+region = Rect2(280, 336, 56, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qsp4k"]
+atlas = ExtResource("1_0xm2m")
+region = Rect2(336, 336, 56, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kq58d"]
+atlas = ExtResource("1_0xm2m")
+region = Rect2(392, 336, 56, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_seu75"]
+atlas = ExtResource("1_0xm2m")
+region = Rect2(0, 392, 56, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_htxhm"]
+atlas = ExtResource("1_0xm2m")
+region = Rect2(56, 392, 56, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jq2sk"]
+atlas = ExtResource("1_0xm2m")
+region = Rect2(112, 392, 56, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4k2k6"]
+atlas = ExtResource("1_0xm2m")
+region = Rect2(168, 392, 56, 56)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_lquwl"]
 atlas = ExtResource("1_0xm2m")
@@ -85,6 +136,47 @@ region = Rect2(112, 560, 56, 56)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_ryguw"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ryguw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d13ii")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0odxb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lswn8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a6jrf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xuqvo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qsp4k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kq58d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_seu75")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_htxhm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jq2sk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4k2k6")
+}],
+"loop": false,
+"name": &"dead",
+"speed": 12.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_lquwl")
@@ -201,25 +293,28 @@ script/source = "extends Area2D
 
 @onready var game_manager = get_tree().root.get_node(\"Main\")
 @onready var audio_manager: Node = $\"../AudioManager\"
-@onready var horizontal_slash: Sprite2D = $HorizontalSlash
+@onready var enemy_sprite: Sprite2D = $HorizontalSlash
 @export var player: Node2D
 @export var speed: float = 200.0
 @export var margin: float = 100.0   # how far outside the screen to spawn
 @export var cooldown: float   # reposition every 3 seconds
+
+const HORIZONTAL_SLASH = preload(\"uid://b4dhrl6wvemdj\")
+const BITE = preload(\"uid://bjmju1cchcxqd\")
 
 const DINOSAURS_SOUNDS = preload(\"uid://dtmiqnn0rr2h6\")
 
 var velocity: Vector2 = Vector2.ZERO
 var cooldown_timer: float = randf_range(15.0, cooldown)
 var is_music_playing : bool
-var start_hunting : bool
+var start_hunting : bool 
 
 func _ready() -> void:
 	await get_tree().process_frame
 	randomize()
 	
 	game_manager.connect(\"room_number_changed\", _change_cooldown)
-
+	enemy_sprite.texture = HORIZONTAL_SLASH
 
 func _change_cooldown(room_number):
 	var start = 40.0
@@ -292,8 +387,14 @@ func _reposition_and_fire() -> void:
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group(\"Player\"):
-		body.set_deferred(\"visible\", false)
-		body._dead()
+		enemy_sprite.texture = BITE
+		body.hurt(3)
+		if body.lives < 4:
+			body.set_deferred(\"visible\", false)
+			body._dead()
+		await get_tree().create_timer(0.5).timeout
+		enemy_sprite.texture = HORIZONTAL_SLASH
+		
 "
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1u8w0"]
@@ -336,6 +437,10 @@ script/source = "extends TouchScreenButton
 var cooldown_active: bool = false
 var cooldown_timer: float = 0.0
 
+func _input(_event: InputEvent) -> void:
+	if Input.is_action_just_pressed(\"Shield\"):
+		shield()
+
 func _ready() -> void:
 	cooldown.value = 0
 
@@ -348,6 +453,9 @@ func _process(delta: float) -> void:
 			cooldown_active = false
 
 func _on_pressed() -> void:
+	shield()
+	
+func shield()  -> void:
 	if cooldown_active:
 		return # Ignore if still cooling down
 
@@ -357,8 +465,108 @@ func _on_pressed() -> void:
 	cooldown.value = 1.0
 "
 
-[node name="Main" type="Node2D"]
+[sub_resource type="Gradient" id="Gradient_efxa6"]
+offsets = PackedFloat32Array(0, 0.5254237)
+colors = PackedColorArray(1, 1, 1, 0, 0.5251013, 0.5251013, 0.5251013, 0.5882353)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_dg77c"]
+gradient = SubResource("Gradient_efxa6")
+fill_from = Vector2(0.5824176, 0.84615386)
+fill_to = Vector2(1, 0.0054945056)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ycdy4"]
+texture = SubResource("GradientTexture2D_dg77c")
+
+[sub_resource type="Gradient" id="Gradient_w48qg"]
+offsets = PackedFloat32Array(0.2457627, 0.8305085)
+colors = PackedColorArray(0.5254902, 0.5254902, 0.5254902, 0.5882353, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_vivmo"]
+gradient = SubResource("Gradient_w48qg")
+fill_from = Vector2(0, 1)
+fill_to = Vector2(0.51648355, 0.06593407)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2cqfq"]
+texture = SubResource("GradientTexture2D_vivmo")
+
+[sub_resource type="GDScript" id="GDScript_w48qg"]
+resource_name = "RoomDisplay"
+script/source = "extends RichTextLabel
+
+@onready var game_manager = get_tree().root.get_node(\"Main\")
+
+var reveal_speed := 0.05  # seconds per character
+
+func _ready():
+	await get_tree().process_frame
+	game_manager.connect(\"room_number_changed\", _change_room_number)
+	self.bbcode_enabled = true
+	self.visible = false
+
+func _change_room_number(room_number):	
+	self.text = \"[center][wave amp=20 freq=3][b]Room \" + str(room_number) + \"[/b][/wave][/center]\"
+	
+	match room_number:
+		1: pass
+		11: pass
+		21: pass
+		31: pass
+		41: pass
+		51: pass
+		_: return
+
+	display_room_number()
+
+func display_room_number():
+	self.visible = true
+	self.visible_characters = 0
+
+	var total_chars := self.get_total_character_count()
+	for i in range(total_chars + 1):
+		self.visible_characters = i
+		await get_tree().create_timer(reveal_speed).timeout
+
+	await get_tree().create_timer(3).timeout
+	self.visible = false
+"
+
+[sub_resource type="GDScript" id="GDScript_vivmo"]
+resource_name = "bleeding_screen"
+script/source = "extends TextureRect
+
+const BLOOD_SCREEN = preload(\"uid://bh1rqkqps2umb\")
+const BLOOD_SCREEN_2 = preload(\"uid://biqjyy4dbhk5y\")
+const BLOOD_SCREEN_3 = preload(\"uid://c7gbqroq1nvqs\")
+const BLOOD_SCREEN_4 = preload(\"uid://dax71vahnnf6x\")
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	await get_tree().process_frame
+	visible = false
+	self_modulate.a = 0.6
+
+func change_screen(lives):
+	if lives == 3:
+		texture = BLOOD_SCREEN
+		self_modulate.a = 0.4
+	if lives == 2:
+		texture =BLOOD_SCREEN_2
+		self_modulate.a = 0.5
+	if lives == 1:
+		texture = BLOOD_SCREEN_3
+		self_modulate.a = 0.55
+	if lives <= 0:
+		texture = BLOOD_SCREEN_4
+		self_modulate.a = 0.7
+	
+		
+		
+"
+
+[node name="Main" type="Node2D" node_paths=PackedStringArray("game_over", "room_display")]
 script = ExtResource("1_4c57u")
+game_over = NodePath("CanvasLayer/Control/GameOver")
+room_display = NodePath("CanvasLayer/Control/Room Display")
 
 [node name="Camera2D" type="Camera2D" parent="."]
 position = Vector2(175, -69)
@@ -376,11 +584,12 @@ drag_vertical_enabled = true
 script = ExtResource("1_5vw27")
 player_path = NodePath("../Player")
 
-[node name="Player" type="CharacterBody2D" parent="." node_paths=PackedStringArray("joystick") groups=["Player"]]
+[node name="Player" type="CharacterBody2D" parent="." node_paths=PackedStringArray("joystick", "bleeding_screen") groups=["Player"]]
 z_index = 1
 position = Vector2(175, -69)
 script = ExtResource("1_1bvp3")
 joystick = NodePath("../CanvasLayer/Control/TouchScreenJoystick")
+bleeding_screen = NodePath("../CanvasLayer/bleeding_screen")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
 position = Vector2(0, 16)
@@ -388,7 +597,6 @@ shape = SubResource("RectangleShape2D_1bvp3")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" groups=["Player"]]
 sprite_frames = SubResource("SpriteFrames_ryguw")
-animation = &"shield"
 autoplay = "default"
 
 [node name="RemoteTransform2D" type="RemoteTransform2D" parent="Player"]
@@ -504,6 +712,87 @@ value = 50.0
 fill_mode = 5
 texture_progress = ExtResource("8_5vw27")
 
+[node name="GameOver" type="PanelContainer" parent="CanvasLayer/Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("11_w48qg")
+
+[node name="Panel" type="Panel" parent="CanvasLayer/Control/GameOver"]
+visible = false
+custom_minimum_size = Vector2(0, 232)
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxTexture_ycdy4")
+
+[node name="Panel2" type="Panel" parent="CanvasLayer/Control/GameOver"]
+visible = false
+custom_minimum_size = Vector2(0, 232)
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_styles/panel = SubResource("StyleBoxTexture_2cqfq")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Control/GameOver"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 48
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/Control/GameOver/VBoxContainer"]
+material = ExtResource("10_ycdy4")
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("11_w48qg")
+theme_override_font_sizes/bold_font_size = 128
+bbcode_enabled = true
+text = "[b]Dead"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Restart" type="Button" parent="CanvasLayer/Control/GameOver/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 32
+text = "Restart"
+
+[node name="Room Display" type="RichTextLabel" parent="CanvasLayer/Control"]
+material = ExtResource("10_ycdy4")
+layout_mode = 0
+offset_left = 96.0
+offset_top = 307.0
+offset_right = 264.0
+offset_bottom = 371.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("11_w48qg")
+theme_override_font_sizes/bold_font_size = 64
+bbcode_enabled = true
+text = "[b]Room 1"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+script = SubResource("GDScript_w48qg")
+
+[node name="bleeding_screen" type="TextureRect" parent="CanvasLayer"]
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+texture = ExtResource("12_w48qg")
+script = SubResource("GDScript_vivmo")
+
 [node name="BGmusic" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("10_4c57u")
 autoplay = true
@@ -511,9 +800,11 @@ autoplay = true
 [node name="AudioManager" type="Node" parent="."]
 script = ExtResource("11_efxa6")
 
+[connection signal="player_dead" from="Player" to="." method="_on_player_player_dead"]
 [connection signal="area_entered" from="Player/ChestDetector" to="Player/ChestDetector" method="_on_area_entered"]
 [connection signal="area_exited" from="Player/ChestDetector" to="Player/ChestDetector" method="_on_area_exited"]
 [connection signal="body_entered" from="HorizontalSlash" to="HorizontalSlash" method="_on_body_entered"]
 [connection signal="pressed" from="CanvasLayer/Control/Controls/VBoxContainer/InteractButton/interact" to="Player/ChestDetector" method="_on_interact_pressed"]
 [connection signal="pressed" from="CanvasLayer/Control/Controls/VBoxContainer/ShieldButton/shield" to="Player" method="_on_shield_pressed"]
 [connection signal="pressed" from="CanvasLayer/Control/Controls/VBoxContainer/ShieldButton/shield" to="CanvasLayer/Control/Controls/VBoxContainer/ShieldButton/shield" method="_on_pressed"]
+[connection signal="pressed" from="CanvasLayer/Control/GameOver/VBoxContainer/Restart" to="." method="_on_restart_pressed"]

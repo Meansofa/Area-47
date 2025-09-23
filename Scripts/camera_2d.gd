@@ -10,16 +10,14 @@ var current_step: int = -1
 
 func _ready():
 	await get_tree().process_frame
-	game_manager.connect("room_number_changed", _change_camera_position)
+	game_manager.connect("room_number_changed", _change_camera_limit)
 	
 	var viewport_x = int(get_viewport().get_visible_rect().size.x)
 	limit_right = viewport_x
 
-func _change_camera_position(room_number):
-	
-	_change_camera_limit(room_number)
-
 func _change_camera_limit(room_number):
+	if room_number == 1:
+		return
 	limit_bottom = limit_top
 	
 	var new_pos : int = (room_number) * step_size * -1

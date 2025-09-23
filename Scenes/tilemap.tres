@@ -1,4 +1,4 @@
-[gd_resource type="TileSet" load_steps=23 format=3 uid="uid://cq5jqomf7p2pm"]
+[gd_resource type="TileSet" load_steps=25 format=3 uid="uid://cq5jqomf7p2pm"]
 
 [ext_resource type="Texture2D" uid="uid://b8611414w3upx" path="res://Art/2D Pixel Dungeon Asset Pack/character and tileset/Dungeon_Tileset.png" id="1_mn7mv"]
 [ext_resource type="Theme" uid="uid://bkr456rqh2rwc" path="res://Art/Themes/main.tres" id="2_qqvsw"]
@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://dxx66cvu4l46m" path="res://Scenes/Objects/candle.tscn" id="10_18khn"]
 [ext_resource type="Texture2D" uid="uid://cl3ey8ew5utkf" path="res://Art/Catacombs/mainlevbuild.png" id="10_mvhio"]
 [ext_resource type="PackedScene" uid="uid://0aokl6kxew2" path="res://Scenes/Objects/candle2.tscn" id="11_otx0k"]
+[ext_resource type="PackedScene" uid="uid://e7my6t8i38bo" path="res://Scenes/Objects/spike.tscn" id="12_5aocs"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_c1alk"]
 texture = ExtResource("1_mn7mv")
@@ -168,7 +169,7 @@ extends StaticBody2D
 @onready var close: Sprite2D = $Close
 @onready var e: RichTextLabel = $E
 
-func _input(event: InputEvent) -> void:
+func _input(_event: InputEvent) -> void:
 	if Input.is_key_pressed(KEY_E) and e.visible:
 		open_chest()
 
@@ -227,6 +228,10 @@ resource_name = "Light"
 scenes/1/scene = ExtResource("9_mvhio")
 scenes/2/scene = ExtResource("10_18khn")
 scenes/3/scene = ExtResource("11_otx0k")
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_ppun3"]
+resource_name = "Traps"
+scenes/1/scene = ExtResource("12_5aocs")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1wk53"]
 texture = ExtResource("10_mvhio")
@@ -914,13 +919,21 @@ texture = ExtResource("10_mvhio")
 42:16/0 = 0
 43:16/0 = 0
 5:17/0 = 0
+5:17/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 6:17/0 = 0
+6:17/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 7:17/0 = 0
+7:17/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 8:17/0 = 0
+8:17/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 11:17/0 = 0
+11:17/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 12:17/0 = 0
+12:17/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 13:17/0 = 0
+13:17/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 14:17/0 = 0
+14:17/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 17:17/0 = 0
 18:17/0 = 0
 19:17/0 = 0
@@ -956,13 +969,21 @@ texture = ExtResource("10_mvhio")
 61:17/0 = 0
 62:17/0 = 0
 5:18/0 = 0
+5:18/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 6:18/0 = 0
+6:18/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 7:18/0 = 0
+7:18/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 8:18/0 = 0
+8:18/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 11:18/0 = 0
+11:18/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 12:18/0 = 0
+12:18/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 13:18/0 = 0
+13:18/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 14:18/0 = 0
+14:18/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 17:18/0 = 0
 18:18/0 = 0
 19:18/0 = 0
@@ -997,13 +1018,21 @@ texture = ExtResource("10_mvhio")
 61:18/0 = 0
 62:18/0 = 0
 5:19/0 = 0
+5:19/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 6:19/0 = 0
+6:19/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 7:19/0 = 0
+7:19/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 8:19/0 = 0
+8:19/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 11:19/0 = 0
+11:19/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 12:19/0 = 0
+12:19/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 13:19/0 = 0
+13:19/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 14:19/0 = 0
+14:19/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 17:19/0 = 0
 18:19/0 = 0
 19:19/0 = 0
@@ -1487,3 +1516,4 @@ sources/1 = SubResource("TileSetScenesCollectionSource_10afp")
 sources/4 = SubResource("TileSetAtlasSource_1wk53")
 sources/5 = SubResource("TileSetAtlasSource_mvhio")
 sources/2 = SubResource("TileSetScenesCollectionSource_18khn")
+sources/3 = SubResource("TileSetScenesCollectionSource_ppun3")

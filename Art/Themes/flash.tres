@@ -1,0 +1,18 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://18ifpxpfxy6i"]
+
+[sub_resource type="Shader" id="Shader_ycdy4"]
+code = "shader_type canvas_item;
+
+uniform vec4 flash_color : source_color = vec4(1.0, 1.0, 1.0, 1.0); // default white
+uniform float flash_strength : hint_range(0.0, 1.0) = 0.0;          // 0 = normal, 1 = full flash
+
+void fragment() {
+    vec4 tex_color = texture(TEXTURE, UV);
+    // Mix between normal texture and flash color
+    COLOR = mix(tex_color, vec4(flash_color.rgb, tex_color.a), flash_strength);
+}"
+
+[resource]
+shader = SubResource("Shader_ycdy4")
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+shader_parameter/flash_strength = 0.72800003458
