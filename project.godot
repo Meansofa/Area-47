@@ -13,7 +13,15 @@ config_version=5
 config/name="Area 47"
 run/main_scene="uid://c08qeci0e7ix4"
 config/features=PackedStringArray("4.5", "GL Compatibility")
+boot_splash/bg_color=Color(0.27656788, 0.042954966, 0, 1)
+boot_splash/show_image=false
+boot_splash/fullsize=false
+boot_splash/use_filter=false
 config/icon="res://icon.svg"
+
+[autoload]
+
+AudioManager="*res://Scripts/audio_manager.gd"
 
 [display]
 

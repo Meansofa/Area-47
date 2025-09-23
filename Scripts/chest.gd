@@ -8,6 +8,8 @@ extends StaticBody2D
 @onready var interact: Sprite2D = $interact
 
 const key_scene = preload("uid://dorl7g4q35u11")
+const CHEST_OPEN = preload("uid://dci7tp45lb1l8")
+const ITEM_PICK_UP_38258 = preload("uid://0jnfb8mrjq8d")
 
 var player : CharacterBody2D
 var has_key : bool = false #turns true if it gets picked against all other chests(see Room.tscn and check the "Object" TileMapLayer node script
@@ -41,7 +43,9 @@ func open_chest():
 	area_2d.set_deferred("monitorable", false)
 	area_2d.set_deferred("visible", false)
 	
+	AudioManager._play_sound_pitch(CHEST_OPEN, 0.9, 1.2)
 	if has_key:
+		AudioManager._play_sound_pitch(ITEM_PICK_UP_38258, 0.9, 1.2)
 		var key = key_scene.instantiate()
 		key.position = self.global_position
 		

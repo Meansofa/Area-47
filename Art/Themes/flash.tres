@@ -14,5 +14,5 @@ void fragment() {
 
 [resource]
 shader = SubResource("Shader_ycdy4")
-shader_parameter/flash_color = Color(1, 1, 1, 1)
+shader_parameter/flash_color = Color(1, 0, 0, 1)
 shader_parameter/flash_strength = 0.72800003458

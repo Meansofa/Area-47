@@ -5,6 +5,8 @@ extends StaticBody2D
 @onready var open: Sprite2D = $Open
 @onready var closed_collision: CollisionShape2D = $ClosedCollision
 
+const SQUEAKY_GATE_55689 = preload("uid://b75nm3ektw77l")
+
 func _ready() -> void:
 	await get_tree().process_frame
 	open.visible = false
@@ -31,9 +33,9 @@ func get_random_room() -> Node:
 	var rooms: Array = []
 	for room in get_parent().get_parent().get_children():
 		if room != get_parent() and room.is_in_group("room"):
-			if skip_room(room):
-				continue
 			if str(room.name).is_valid_int():
+				if skip_room(room):
+					continue
 				rooms.append(room)
 			elif special_room_number(room):
 				return room
@@ -44,11 +46,12 @@ func get_random_room() -> Node:
 
 #Check if the player is in a special room designed for that room_number
 func special_room_number(room) -> bool:
-	if str(room.name).contains(str(game_manager.room_number)):
-		print("room.name.contains(game_manager.room_number)")
+	var regex = RegEx.new()
+	regex.compile("\\d+")
+	var result = regex.search(str(room.name))
+	if result and int(result.get_string()) == game_manager.room_number:
+		print("room.name matches game_manager.room_number exactly")
 		return true
-
-	#room.name == str(Variables.room_number): #The room must have the node name of just a numer
 	return false
 
 #if room should be skipped return true, else false
@@ -64,6 +67,7 @@ func skip_room(room) -> bool:
 
 func _on_key_detector_area_entered(area: Area2D) -> void:
 	if area.name == "key":
+		AudioManager._play_from_until(SQUEAKY_GATE_55689, 0.0, 1, 2)
 		open_door()
 		area.queue_free()
 

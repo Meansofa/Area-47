@@ -3,7 +3,7 @@ extends CharacterBody2D
 @onready var game_manager: Node2D = $".."
 @onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
-@export var speed: float = 300.0
+@export var speed: float = 120.0
 @export var joystick : TouchScreenJoystick
 @export var bleeding_screen : TextureRect
 
@@ -11,6 +11,8 @@ signal player_dead
 
 var is_shielding: bool = false
 var lives = 4
+const SLAP_HURT_PAIN_SOUND_EFFECT_262618 = preload("uid://3d1lxttfc7qp")
+var is_dead : bool
 
 func _input(_event: InputEvent) -> void:
 	if Input.is_action_just_pressed("Shield"):
@@ -19,12 +21,12 @@ func _input(_event: InputEvent) -> void:
 func _ready():
 	await get_tree().process_frame
 	game_manager.connect("room_number_changed", heal)
+	is_dead = false
 
 func _physics_process(_delta: float) -> void:
 	# If shielding, skip movement animation overrides
 	if is_shielding:
 		return
-
 
 	var direction = Input.get_vector("left", "right", "up", "down")
 	
@@ -66,26 +68,36 @@ func shield() -> void:
 	
 
 func _dead():
+	if is_dead:
+		return
+	is_dead = true
 	set_physics_process(false)
 	emit_signal("player_dead")
 	animated_sprite_2d.play("dead")
 
 
 func hurt(damage : int):
-	lives -= damage
-	print("lives: ", lives)
-	
 	var mat = preload("res://Art/Themes/flash.tres")
 	animated_sprite_2d.material = mat
 	await get_tree().create_timer(0.2).timeout
 	animated_sprite_2d.material = null
 	
+	if is_dead:
+		return
+	lives -= damage
+	print("lives: ", lives)
+	AudioManager._play_sound_pitch(SLAP_HURT_PAIN_SOUND_EFFECT_262618, 0.7, 1)
+	
 	bleeding_screen.visible = true
 	bleeding_screen.change_screen(lives)
-	if lives == 0:
+	if lives <= 0:
 		_dead()
 
 func heal(room_number):
 	if room_number % 11 == 0:
 		lives = 4
 		bleeding_screen.visible = false
+	elif room_number % 4 == 0 and lives < 4:
+		lives += 1
+		bleeding_screen.change_screen(lives)
+		

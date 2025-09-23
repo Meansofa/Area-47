@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=4 uid="uid://bgmf4j8ncsqqy"]
+[gd_scene load_steps=10 format=4 uid="uid://bgmf4j8ncsqqy"]
 
 [ext_resource type="PackedScene" uid="uid://8f2ujmkkl4y7" path="res://Scenes/main_room.tscn" id="1_lsht4"]
 [ext_resource type="TileSet" uid="uid://cq5jqomf7p2pm" path="res://Scenes/tilemap.tres" id="2_fr46g"]
@@ -6,6 +6,42 @@
 [ext_resource type="Script" uid="uid://nxrol3575s65" path="res://Scripts/fog_effect.gd" id="4_i8ier"]
 [ext_resource type="Theme" uid="uid://bkr456rqh2rwc" path="res://Art/Themes/main.tres" id="4_vavq6"]
 [ext_resource type="Material" uid="uid://b3wekspvjkkmo" path="res://Art/Themes/fog.tres" id="5_ohuli"]
+
+[sub_resource type="GDScript" id="GDScript_vavq6"]
+resource_name = "Darkness"
+script/source = "extends CanvasModulate
+
+@onready var game_manager = get_tree().root.get_node(\"Main\")
+const easy := \"#bdbdbd\"
+const soso := \"#8c8c8c\"
+const hard := \"#767676\"
+const harder := \"#5b5b5b\"
+const hardest := \"#3a3a3a\"
+
+func _ready():
+	await get_tree().process_frame
+	game_manager.connect(\"room_number_changed\", change_darkness)
+	color = easy
+
+func change_darkness(room_number):
+	if room_number > 40:
+		color = hardest
+	elif room_number > 30:
+		color = harder
+	elif room_number > 20:
+		color = hard
+	elif room_number > 10:
+		color = soso
+	else:
+		color = easy
+	
+	
+	
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+"
 
 [sub_resource type="Shader" id="Shader_676lk"]
 code = "shader_type canvas_item;
@@ -53,6 +89,7 @@ mouse_filter = 2
 
 [node name="CanvasModulate" type="CanvasModulate" parent="."]
 color = Color(0.46229059, 0.46229059, 0.46229059, 1)
+script = SubResource("GDScript_vavq6")
 
 [node name="Objects" type="TileMapLayer" parent="."]
 tile_set = ExtResource("2_fr46g")
@@ -73,6 +110,97 @@ tile_set = ExtResource("2_fr46g")
 script = ExtResource("3_1gecx")
 
 [node name="Objects" type="TileMapLayer" parent="0"]
+tile_set = ExtResource("2_fr46g")
+
+[node name="specialroom51" parent="." instance=ExtResource("1_lsht4")]
+position = Vector2(3553, -893)
+
+[node name="Chests" type="TileMapLayer" parent="specialroom51"]
+tile_map_data = PackedByteArray("AAALAOv/AQAAAAAAAgA=")
+tile_set = ExtResource("2_fr46g")
+script = ExtResource("3_1gecx")
+
+[node name="Objects" type="TileMapLayer" parent="specialroom51"]
+tile_map_data = PackedByteArray("AAAKAOT/AgAAAAAAAgAGAOb/AgAAAAAAAgAFAOv/AgAAAAAAAgAFAO//AgAAAAAAAgAKAPP/AgAAAAAAAgAPAPL/AgAAAAAAAgATAO3/AgAAAAAAAgASAOf/AgAAAAAAAgAOAOX/AgAAAAAAAgAJAOj/AgAAAAAAAwAHAOv/AgAAAAAAAwAIAO7/AgAAAAAAAwAMAPD/AgAAAAAAAwAPAO7/AgAAAAAAAwAQAOr/AgAAAAAAAwAOAOj/AgAAAAAAAwALAO3/AgAAAAAAAwANAOv/AgAAAAAAAwALAOn/AgAAAAAAAgAJAOv/AgAAAAAAAgA=")
+tile_set = ExtResource("2_fr46g")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="specialroom51"]
+material = SubResource("ShaderMaterial_l1wch")
+offset_left = 156.0
+offset_top = -318.0
+offset_right = 218.0
+offset_bottom = -270.0
+theme = ExtResource("4_vavq6")
+bbcode_enabled = true
+text = "[b]Thanks
+for
+Playing
+"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="specialroom51"]
+material = SubResource("ShaderMaterial_l1wch")
+offset_left = 140.0
+offset_top = -422.0
+offset_right = 288.0
+offset_bottom = -382.0
+theme = ExtResource("4_vavq6")
+bbcode_enabled = true
+text = "[b]Keep Playing and 
+send me your best room 
+"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="specialroom50" parent="." instance=ExtResource("1_lsht4")]
+position = Vector2(3074, -889)
+
+[node name="Chests" type="TileMapLayer" parent="specialroom50"]
+tile_map_data = PackedByteArray("AAADAOP/AQAAAAAABgAFAPr/AQAAAAAABgAHAOv/AQAAAAAABAAQAN3/AQAAAAAAAgARAN7/AQAAAAAAAgASAPr/AQAAAAAAAwA=")
+tile_set = ExtResource("2_fr46g")
+script = ExtResource("3_1gecx")
+
+[node name="Objects" type="TileMapLayer" parent="specialroom50"]
+tile_map_data = PackedByteArray("AAAGAOX/AwAAAAAAAQAGAPH/AwAAAAAAAQAIAOf/AwAAAAAAAQANAO//AwAAAAAAAQAFAPT/AwAAAAAAAQAGAOv/AwAAAAAAAQARAPb/AwAAAAAAAQAVAPr/AwAAAAAAAQACAOf/AwAAAAAAAQAJAPD/AwAAAAAAAQAMAP3/AwAAAAAAAQANAN3/AwAAAAAAAQANAPX/AwAAAAAAAQAPAOH/AwAAAAAAAQABAPz/AwAAAAAAAQAFAPf/AwAAAAAAAQALAN//AwAAAAAAAQAOAO//AwAAAAAAAQAPAPP/AwAAAAAAAQASAN3/AwAAAAAAAQATAOz/AwAAAAAAAQAUAOn/AwAAAAAAAQAVAOX/AwAAAAAAAQADAP7/AwAAAAAAAQAFAOj/AwAAAAAAAQAIAOn/AwAAAAAAAQAKAO//AwAAAAAAAQATAOT/AwAAAAAAAQATAPr/AwAAAAAAAQAUAPv/AwAAAAAAAQAVAN3/AwAAAAAAAQADAPz/AwAAAAAAAQALAPj/AwAAAAAAAQAQAOX/AwAAAAAAAQAUAOP/AwAAAAAAAQABAOj/AwAAAAAAAQABAO//AwAAAAAAAQABAPT/AwAAAAAAAQACAPP/AwAAAAAAAQAKAOn/AwAAAAAAAQALAPb/AwAAAAAAAQALAPv/AwAAAAAAAQAOAPn/AwAAAAAAAQARAOP/AwAAAAAAAQASAOn/AwAAAAAAAQACAOv/AwAAAAAAAQADAOX/AwAAAAAAAQAGAOH/AwAAAAAAAQAMAPD/AwAAAAAAAQANAOr/AwAAAAAAAQANAP3/AwAAAAAAAQATAN//AwAAAAAAAQAJAOX/AwAAAAAAAQAJAPP/AwAAAAAAAQAKAPH/AwAAAAAAAQAKAP3/AwAAAAAAAQATAOv/AwAAAAAAAQATAPv/AwAAAAAAAQAUAPf/AwAAAAAAAQAVAOH/AwAAAAAAAQA=")
+tile_set = ExtResource("2_fr46g")
+
+[node name="specialroom40" parent="." instance=ExtResource("1_lsht4")]
+position = Vector2(2569, -884)
+
+[node name="Chests" type="TileMapLayer" parent="specialroom40"]
+tile_map_data = PackedByteArray("AAACAOb/AQAAAAAAAgAEAPv/AQAAAAAABQAFAPr/AQAAAAAABQAHAPf/AQAAAAAABgAIAOT/AQAAAAAABQAQAOH/AQAAAAAAAwAQAO3/AQAAAAAABAA=")
+tile_set = ExtResource("2_fr46g")
+script = ExtResource("3_1gecx")
+
+[node name="Objects" type="TileMapLayer" parent="specialroom40"]
+tile_map_data = PackedByteArray("AAALAPL/AgAAAAAAAgANAOv/AgAAAAAAAgAQAOb/AgAAAAAAAgARAOn/AgAAAAAAAgACAOf/AgAAAAAAAgAKAPD/AgAAAAAAAgACAPb/AwAAAAAAAQAEAOL/AwAAAAAAAQAKAPf/AwAAAAAAAQAMAOz/AwAAAAAAAQACAOv/AwAAAAAAAQAGAOT/AwAAAAAAAQAHAN3/AwAAAAAAAQAPAOn/AwAAAAAAAQAGAOX/AwAAAAAAAQAHAOH/AwAAAAAAAQAIAN//AwAAAAAAAQAMAOL/AwAAAAAAAQAMAPv/AwAAAAAAAQARAOz/AwAAAAAAAQAGAOP/BQANAAgAAAAPAPX/BQAKAAEAAAATAOr/BQAAAAwAAAAVAN7/BQAMAAgAAAALANr/AgAAAAAAAQAKANr/AgAAAAAAAQAMANr/AgAAAAAAAQANANr/AgAAAAAAAQAQANr/AgAAAAAAAQARANr/AgAAAAAAAQASANr/AgAAAAAAAQATANr/AgAAAAAAAQABANr/AgAAAAAAAQA=")
+tile_set = ExtResource("2_fr46g")
+
+[node name="specialroom30" parent="." instance=ExtResource("1_lsht4")]
+position = Vector2(2051, -873)
+
+[node name="Chests" type="TileMapLayer" parent="specialroom30"]
+tile_map_data = PackedByteArray("AAABAPz/AQAAAAAABgAKAPH/AQAAAAAABAALAOH/AQAAAAAAAgATAPb/AQAAAAAAAwA=")
+tile_set = ExtResource("2_fr46g")
+script = ExtResource("3_1gecx")
+
+[node name="Objects" type="TileMapLayer" parent="specialroom30"]
+tile_map_data = PackedByteArray("AAABAPn/AgAAAAAAAwADAPD/AgAAAAAAAgAGAPH/AgAAAAAAAwARAOH/AgAAAAAAAwADAPj/AgAAAAAAAgAJAN//AgAAAAAAAwASAOH/AgAAAAAAAwACAPX/AgAAAAAAAwAEAPD/AgAAAAAAAgAMAO3/AgAAAAAAAwAPAN7/AgAAAAAAAwARAPv/AgAAAAAAAwAKAOH/AgAAAAAAAgALAPP/AgAAAAAAAwAFAPj/AgAAAAAAAwAIAOn/AgAAAAAAAgACAOL/AgAAAAAAAgAJAOb/AgAAAAAAAwANAPb/AgAAAAAAAgASAOD/AgAAAAAAAgADAPL/AgAAAAAAAgAFAOv/AgAAAAAAAgAOAN7/AgAAAAAAAgAFAOj/AgAAAAAAAgAKAN3/AgAAAAAAAwAKAOT/AgAAAAAAAgAMAOH/AgAAAAAAAwABAO7/AgAAAAAAAwADAOn/AgAAAAAAAwAIAOP/AgAAAAAAAgARAPf/AgAAAAAAAgAGAOD/AgAAAAAAAwAIAO3/AgAAAAAAAgAIAPL/AgAAAAAAAgAKAPX/AgAAAAAAAgAOAO//AgAAAAAAAwADAPz/AgAAAAAAAgAMAO7/AgAAAAAAAwASAPv/AgAAAAAAAwATAPT/AwAAAAAAAQABAOr/AwAAAAAAAQADAN3/AwAAAAAAAQAGAPf/AwAAAAAAAQAJAO//AwAAAAAAAQAKAPn/AwAAAAAAAQARAN//AwAAAAAAAQATAOX/AwAAAAAAAQADAO//AwAAAAAAAQAKAPf/AwAAAAAAAQAQAOX/AwAAAAAAAQAQAOz/AwAAAAAAAQABAPX/AwAAAAAAAQAFAPz/AwAAAAAAAQAPAOv/AwAAAAAAAQAJAOD/AwAAAAAAAQAKAPT/AwAAAAAAAQALAPL/AwAAAAAAAQAOAPL/AwAAAAAAAQAUAPT/AwAAAAAAAQAVAPb/AwAAAAAAAQABAPf/AwAAAAAAAQAHAPn/AwAAAAAAAQAIAN//AwAAAAAAAQASAPn/AwAAAAAAAQADAPn/AwAAAAAAAQAUAOr/AwAAAAAAAQALANr/AgAAAAAAAQARANr/AgAAAAAAAQABANr/AgAAAAAAAQA=")
+tile_set = ExtResource("2_fr46g")
+
+[node name="specialroom20" parent="." instance=ExtResource("1_lsht4")]
+position = Vector2(1533, -863)
+
+[node name="Chests" type="TileMapLayer" parent="specialroom20"]
+tile_map_data = PackedByteArray("AAABAPf/AQAAAAAAAwAGAPL/AQAAAAAABgAMAOL/AQAAAAAAAwASAOf/AQAAAAAABQASAOr/AQAAAAAAAgATAO//AQAAAAAABAA=")
+tile_set = ExtResource("2_fr46g")
+script = ExtResource("3_1gecx")
+
+[node name="Objects" type="TileMapLayer" parent="specialroom20"]
+tile_map_data = PackedByteArray("AAAEAPH/AwAAAAAAAQAIAOT/AwAAAAAAAQAIAPT/AwAAAAAAAQAJAPf/AwAAAAAAAQALAPb/AwAAAAAAAQAMAOr/AwAAAAAAAQAOAPv/AwAAAAAAAQARAP3/AwAAAAAAAQAUAO3/AwAAAAAAAQAFAO3/BQANAAsAAAAQAPL/BQANAAsAAAASAOr/BQANAAsAAAATAP7/BQAKAAwAAAAEAPj/BQAKAAkAAAANAN7/BQAKAAsAAAANAO7/BQAAAAYAAAAOAPn/BQANAAgAAAASAOP/BQALAAgAAAALANr/AgAAAAAAAQAQANr/AgAAAAAAAQATANr/AgAAAAAAAQABANr/AgAAAAAAAQA=")
 tile_set = ExtResource("2_fr46g")
 
 [node name="8" parent="." instance=ExtResource("1_lsht4")]
@@ -285,7 +413,7 @@ tile_map_data = PackedByteArray("AAAJAPL/BQAJAAcAAAALAO3/BQALAAgAAAASAOP/BQAFAAc
 tile_set = ExtResource("2_fr46g")
 
 [node name="specialroom10" parent="." instance=ExtResource("1_lsht4")]
-position = Vector2(2528, 888)
+position = Vector2(1021, -847)
 
 [node name="Chests" type="TileMapLayer" parent="specialroom10"]
 tile_map_data = PackedByteArray("AAAKAOH/AQAAAAAABAAUAN3/AQAAAAAABQADAN//AQAAAAAABgARAPD/AQAAAAAAAwA=")
@@ -296,116 +424,226 @@ script = ExtResource("3_1gecx")
 tile_map_data = PackedByteArray("AAAFAPz/BQAJAAQAAAAGAPX/BQAKAAgAAAAIAOb/BQANAAkAAAAMAPH/BQANAAgAAAAUAOL/BQAAAAoAAAAUAO7/BQALAAwAAAADAOX/BQANAAgAAAAFAPL/BQAKAAEAAAAJAOb/BQAJAAYAAAAOAOf/BQANAAgAAAAOAPT/BQALAAgAAAAPAOP/BQANAAsAAAASAOr/BQAKAAQAAAAEAPH/AgAAAAAAAgAOAO//AgAAAAAAAwASAN//AgAAAAAAAgASAOP/AgAAAAAAAgAJANj/BAAKAAwAAAAJANn/BAAKAA0AAAAJANr/BAAKAA4AAAAJANv/BAAKAA8AAAAKANj/BAALAAwAAAAKANn/BAALAA0AAAAKANr/BAALAA4AAAAKANv/BAALAA8AAAALANj/BAAMAAwAAAALANn/BAAMAA0AAAALANr/BAAMAA4AAAALANv/BAAMAA8AAAAMANj/BAANAAwAAAAMANn/BAANAA0AAAAMANr/BAANAA4AAAAMANv/BAANAA8AAAAIANj/BAAJAAwAAAAIANn/BAAJAA0AAAAIANr/BAAJAA4AAAAIANv/BAAJAA8AAAAUANj/BAAJAAwAAAAUANn/BAAJAA0AAAAUANr/BAAJAA4AAAAUANv/BAAJAA8AAAAVANj/BAAKAAwAAAAVANn/BAAKAA0AAAAVANr/BAAKAA4AAAAVANv/BAAKAA8AAAAQANn/BQAFAAEAAAATANn/BQAJAAEAAAARAN7/AAAHAAcAAAASAN3/AAAIAAYAAAAMAN3/AAAHAAcAAAALAN3/AAAIAAYAAAAKAN7/AAAIAAYAAAAKAN3/AgAAAAAAAgAEAN3/AgAAAAAAAwABAOT/AwAAAAAAAQACAOT/AwAAAAAAAQADAOT/AwAAAAAAAQAEAOT/AwAAAAAAAQAFAOT/AwAAAAAAAQAGAOT/AwAAAAAAAQAHAOT/AwAAAAAAAQAIAOT/AwAAAAAAAQAJAOT/AwAAAAAAAQAKAOT/AwAAAAAAAQALAOT/AwAAAAAAAQAMAOT/AwAAAAAAAQANAOT/AwAAAAAAAQAOAOT/AwAAAAAAAQAPAOT/AwAAAAAAAQAQAOT/AwAAAAAAAQARAOT/AwAAAAAAAQASAOT/AwAAAAAAAQATAOT/AwAAAAAAAQAUAOT/AwAAAAAAAQAVAOT/AwAAAAAAAQAVAPf/AwAAAAAAAQAUAPf/AwAAAAAAAQATAPf/AwAAAAAAAQASAPf/AwAAAAAAAQARAPf/AwAAAAAAAQAQAPf/AwAAAAAAAQAPAPf/AwAAAAAAAQAOAPf/AwAAAAAAAQANAPf/AwAAAAAAAQAMAPf/AwAAAAAAAQALAPf/AwAAAAAAAQAKAPf/AwAAAAAAAQAJAPf/AwAAAAAAAQAIAPf/AwAAAAAAAQAHAPf/AwAAAAAAAQAGAPf/AwAAAAAAAQAFAPf/AwAAAAAAAQAEAPf/AwAAAAAAAQADAPf/AwAAAAAAAQACAPf/AwAAAAAAAQABAPf/AwAAAAAAAQA=")
 tile_set = ExtResource("2_fr46g")
 
+[connection signal="body_entered" from="specialroom50/Objects/Spike" to="specialroom50/Objects/Spike" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom50/Objects/@Area2D@167606" to="specialroom50/Objects/@Area2D@167606" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom50/Objects/@Area2D@167607" to="specialroom50/Objects/@Area2D@167607" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom50/Objects/@Area2D@167608" to="specialroom50/Objects/@Area2D@167608" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom50/Objects/@Area2D@167609" to="specialroom50/Objects/@Area2D@167609" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom50/Objects/@Area2D@167610" to="specialroom50/Objects/@Area2D@167610" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom50/Objects/@Area2D@167611" to="specialroom50/Objects/@Area2D@167611" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom50/Objects/@Area2D@167612" to="specialroom50/Objects/@Area2D@167612" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom50/Objects/@Area2D@167613" to="specialroom50/Objects/@Area2D@167613" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom50/Objects/@Area2D@167614" to="specialroom50/Objects/@Area2D@167614" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom50/Objects/@Area2D@167615" to="specialroom50/Objects/@Area2D@167615" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom50/Objects/@Area2D@167616" to="specialroom50/Objects/@Area2D@167616" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom50/Objects/@Area2D@167617" to="specialroom50/Objects/@Area2D@167617" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom50/Objects/@Area2D@167618" to="specialroom50/Objects/@Area2D@167618" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom50/Objects/@Area2D@167619" to="specialroom50/Objects/@Area2D@167619" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom50/Objects/@Area2D@167620" to="specialroom50/Objects/@Area2D@167620" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom50/Objects/@Area2D@167621" to="specialroom50/Objects/@Area2D@167621" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom50/Objects/@Area2D@167622" to="specialroom50/Objects/@Area2D@167622" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom50/Objects/@Area2D@167623" to="specialroom50/Objects/@Area2D@167623" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom50/Objects/@Area2D@167624" to="specialroom50/Objects/@Area2D@167624" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom50/Objects/@Area2D@167625" to="specialroom50/Objects/@Area2D@167625" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom50/Objects/@Area2D@167626" to="specialroom50/Objects/@Area2D@167626" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom50/Objects/@Area2D@167627" to="specialroom50/Objects/@Area2D@167627" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom50/Objects/@Area2D@167628" to="specialroom50/Objects/@Area2D@167628" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom50/Objects/@Area2D@167629" to="specialroom50/Objects/@Area2D@167629" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom50/Objects/@Area2D@167630" to="specialroom50/Objects/@Area2D@167630" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom50/Objects/@Area2D@167631" to="specialroom50/Objects/@Area2D@167631" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom50/Objects/@Area2D@167632" to="specialroom50/Objects/@Area2D@167632" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom50/Objects/@Area2D@167633" to="specialroom50/Objects/@Area2D@167633" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom50/Objects/@Area2D@167634" to="specialroom50/Objects/@Area2D@167634" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom50/Objects/@Area2D@167635" to="specialroom50/Objects/@Area2D@167635" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom50/Objects/@Area2D@167636" to="specialroom50/Objects/@Area2D@167636" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom50/Objects/@Area2D@167637" to="specialroom50/Objects/@Area2D@167637" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom50/Objects/@Area2D@167638" to="specialroom50/Objects/@Area2D@167638" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom50/Objects/@Area2D@167639" to="specialroom50/Objects/@Area2D@167639" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom50/Objects/@Area2D@167640" to="specialroom50/Objects/@Area2D@167640" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom50/Objects/@Area2D@167641" to="specialroom50/Objects/@Area2D@167641" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom50/Objects/@Area2D@167642" to="specialroom50/Objects/@Area2D@167642" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom50/Objects/@Area2D@167643" to="specialroom50/Objects/@Area2D@167643" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom50/Objects/@Area2D@167644" to="specialroom50/Objects/@Area2D@167644" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom50/Objects/@Area2D@167645" to="specialroom50/Objects/@Area2D@167645" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom50/Objects/@Area2D@167646" to="specialroom50/Objects/@Area2D@167646" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom50/Objects/@Area2D@167647" to="specialroom50/Objects/@Area2D@167647" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom50/Objects/@Area2D@167648" to="specialroom50/Objects/@Area2D@167648" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom50/Objects/@Area2D@167649" to="specialroom50/Objects/@Area2D@167649" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom50/Objects/@Area2D@167650" to="specialroom50/Objects/@Area2D@167650" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom50/Objects/@Area2D@167651" to="specialroom50/Objects/@Area2D@167651" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom50/Objects/@Area2D@167652" to="specialroom50/Objects/@Area2D@167652" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom50/Objects/@Area2D@167653" to="specialroom50/Objects/@Area2D@167653" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom50/Objects/@Area2D@167654" to="specialroom50/Objects/@Area2D@167654" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom50/Objects/@Area2D@167655" to="specialroom50/Objects/@Area2D@167655" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom50/Objects/@Area2D@167656" to="specialroom50/Objects/@Area2D@167656" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom50/Objects/@Area2D@167657" to="specialroom50/Objects/@Area2D@167657" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom50/Objects/@Area2D@167658" to="specialroom50/Objects/@Area2D@167658" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom50/Objects/@Area2D@167659" to="specialroom50/Objects/@Area2D@167659" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom50/Objects/@Area2D@167660" to="specialroom50/Objects/@Area2D@167660" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom50/Objects/@Area2D@167661" to="specialroom50/Objects/@Area2D@167661" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom50/Objects/@Area2D@167662" to="specialroom50/Objects/@Area2D@167662" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom50/Objects/@Area2D@167663" to="specialroom50/Objects/@Area2D@167663" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom50/Objects/@Area2D@167664" to="specialroom50/Objects/@Area2D@167664" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom40/Objects/Spike" to="specialroom40/Objects/Spike" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom40/Objects/@Area2D@167574" to="specialroom40/Objects/@Area2D@167574" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom40/Objects/@Area2D@167575" to="specialroom40/Objects/@Area2D@167575" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom40/Objects/@Area2D@167576" to="specialroom40/Objects/@Area2D@167576" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom40/Objects/@Area2D@167577" to="specialroom40/Objects/@Area2D@167577" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom40/Objects/@Area2D@167578" to="specialroom40/Objects/@Area2D@167578" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom40/Objects/@Area2D@167579" to="specialroom40/Objects/@Area2D@167579" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom40/Objects/@Area2D@167580" to="specialroom40/Objects/@Area2D@167580" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom40/Objects/@Area2D@167581" to="specialroom40/Objects/@Area2D@167581" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom40/Objects/@Area2D@167582" to="specialroom40/Objects/@Area2D@167582" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom40/Objects/@Area2D@167583" to="specialroom40/Objects/@Area2D@167583" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom40/Objects/@Area2D@167584" to="specialroom40/Objects/@Area2D@167584" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom40/Objects/@Area2D@167585" to="specialroom40/Objects/@Area2D@167585" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom40/Objects/@Area2D@167586" to="specialroom40/Objects/@Area2D@167586" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom30/Objects/Spike" to="specialroom30/Objects/Spike" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom30/Objects/@Area2D@167528" to="specialroom30/Objects/@Area2D@167528" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom30/Objects/@Area2D@167529" to="specialroom30/Objects/@Area2D@167529" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom30/Objects/@Area2D@167530" to="specialroom30/Objects/@Area2D@167530" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom30/Objects/@Area2D@167531" to="specialroom30/Objects/@Area2D@167531" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom30/Objects/@Area2D@167532" to="specialroom30/Objects/@Area2D@167532" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom30/Objects/@Area2D@167533" to="specialroom30/Objects/@Area2D@167533" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom30/Objects/@Area2D@167534" to="specialroom30/Objects/@Area2D@167534" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom30/Objects/@Area2D@167535" to="specialroom30/Objects/@Area2D@167535" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom30/Objects/@Area2D@167536" to="specialroom30/Objects/@Area2D@167536" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom30/Objects/@Area2D@167537" to="specialroom30/Objects/@Area2D@167537" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom30/Objects/@Area2D@167538" to="specialroom30/Objects/@Area2D@167538" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom30/Objects/@Area2D@167539" to="specialroom30/Objects/@Area2D@167539" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom30/Objects/@Area2D@167540" to="specialroom30/Objects/@Area2D@167540" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom30/Objects/@Area2D@167541" to="specialroom30/Objects/@Area2D@167541" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom30/Objects/@Area2D@167542" to="specialroom30/Objects/@Area2D@167542" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom30/Objects/@Area2D@167543" to="specialroom30/Objects/@Area2D@167543" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom30/Objects/@Area2D@167544" to="specialroom30/Objects/@Area2D@167544" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom30/Objects/@Area2D@167545" to="specialroom30/Objects/@Area2D@167545" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom30/Objects/@Area2D@167546" to="specialroom30/Objects/@Area2D@167546" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom30/Objects/@Area2D@167547" to="specialroom30/Objects/@Area2D@167547" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom30/Objects/@Area2D@167548" to="specialroom30/Objects/@Area2D@167548" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom30/Objects/@Area2D@167549" to="specialroom30/Objects/@Area2D@167549" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom30/Objects/@Area2D@167550" to="specialroom30/Objects/@Area2D@167550" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom30/Objects/@Area2D@167551" to="specialroom30/Objects/@Area2D@167551" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom30/Objects/@Area2D@167552" to="specialroom30/Objects/@Area2D@167552" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom30/Objects/@Area2D@167553" to="specialroom30/Objects/@Area2D@167553" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom20/Objects/Spike" to="specialroom20/Objects/Spike" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom20/Objects/@Area2D@167472" to="specialroom20/Objects/@Area2D@167472" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom20/Objects/@Area2D@167473" to="specialroom20/Objects/@Area2D@167473" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom20/Objects/@Area2D@167474" to="specialroom20/Objects/@Area2D@167474" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom20/Objects/@Area2D@167475" to="specialroom20/Objects/@Area2D@167475" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom20/Objects/@Area2D@167476" to="specialroom20/Objects/@Area2D@167476" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom20/Objects/@Area2D@167477" to="specialroom20/Objects/@Area2D@167477" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom20/Objects/@Area2D@167478" to="specialroom20/Objects/@Area2D@167478" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom20/Objects/@Area2D@167479" to="specialroom20/Objects/@Area2D@167479" method="_on_body_entered"]
 [connection signal="body_entered" from="8/Objects/Spike" to="8/Objects/Spike" method="_on_body_entered"]
-[connection signal="body_entered" from="8/Objects/@Area2D@66691" to="8/Objects/@Area2D@66691" method="_on_body_entered"]
-[connection signal="body_entered" from="8/Objects/@Area2D@66692" to="8/Objects/@Area2D@66692" method="_on_body_entered"]
-[connection signal="body_entered" from="8/Objects/@Area2D@66693" to="8/Objects/@Area2D@66693" method="_on_body_entered"]
-[connection signal="body_entered" from="8/Objects/@Area2D@66694" to="8/Objects/@Area2D@66694" method="_on_body_entered"]
-[connection signal="body_entered" from="8/Objects/@Area2D@66695" to="8/Objects/@Area2D@66695" method="_on_body_entered"]
-[connection signal="body_entered" from="8/Objects/@Area2D@66696" to="8/Objects/@Area2D@66696" method="_on_body_entered"]
-[connection signal="body_entered" from="8/Objects/@Area2D@66697" to="8/Objects/@Area2D@66697" method="_on_body_entered"]
-[connection signal="body_entered" from="8/Objects/@Area2D@66698" to="8/Objects/@Area2D@66698" method="_on_body_entered"]
+[connection signal="body_entered" from="8/Objects/@Area2D@167359" to="8/Objects/@Area2D@167359" method="_on_body_entered"]
+[connection signal="body_entered" from="8/Objects/@Area2D@167360" to="8/Objects/@Area2D@167360" method="_on_body_entered"]
+[connection signal="body_entered" from="8/Objects/@Area2D@167361" to="8/Objects/@Area2D@167361" method="_on_body_entered"]
+[connection signal="body_entered" from="8/Objects/@Area2D@167362" to="8/Objects/@Area2D@167362" method="_on_body_entered"]
+[connection signal="body_entered" from="8/Objects/@Area2D@167363" to="8/Objects/@Area2D@167363" method="_on_body_entered"]
+[connection signal="body_entered" from="8/Objects/@Area2D@167364" to="8/Objects/@Area2D@167364" method="_on_body_entered"]
+[connection signal="body_entered" from="8/Objects/@Area2D@167365" to="8/Objects/@Area2D@167365" method="_on_body_entered"]
+[connection signal="body_entered" from="8/Objects/@Area2D@167366" to="8/Objects/@Area2D@167366" method="_on_body_entered"]
 [connection signal="body_entered" from="9/Objects/Spike" to="9/Objects/Spike" method="_on_body_entered"]
-[connection signal="body_entered" from="9/Objects/@Area2D@66970" to="9/Objects/@Area2D@66970" method="_on_body_entered"]
-[connection signal="body_entered" from="9/Objects/@Area2D@66971" to="9/Objects/@Area2D@66971" method="_on_body_entered"]
-[connection signal="body_entered" from="9/Objects/@Area2D@66972" to="9/Objects/@Area2D@66972" method="_on_body_entered"]
-[connection signal="body_entered" from="9/Objects/@Area2D@66973" to="9/Objects/@Area2D@66973" method="_on_body_entered"]
+[connection signal="body_entered" from="9/Objects/@Area2D@167398" to="9/Objects/@Area2D@167398" method="_on_body_entered"]
+[connection signal="body_entered" from="9/Objects/@Area2D@167399" to="9/Objects/@Area2D@167399" method="_on_body_entered"]
+[connection signal="body_entered" from="9/Objects/@Area2D@167400" to="9/Objects/@Area2D@167400" method="_on_body_entered"]
+[connection signal="body_entered" from="9/Objects/@Area2D@167401" to="9/Objects/@Area2D@167401" method="_on_body_entered"]
 [connection signal="body_entered" from="10/Objects/Spike" to="10/Objects/Spike" method="_on_body_entered"]
-[connection signal="body_entered" from="10/Objects/@Area2D@67245" to="10/Objects/@Area2D@67245" method="_on_body_entered"]
-[connection signal="body_entered" from="10/Objects/@Area2D@67246" to="10/Objects/@Area2D@67246" method="_on_body_entered"]
-[connection signal="body_entered" from="10/Objects/@Area2D@67247" to="10/Objects/@Area2D@67247" method="_on_body_entered"]
-[connection signal="body_entered" from="10/Objects/@Area2D@67248" to="10/Objects/@Area2D@67248" method="_on_body_entered"]
-[connection signal="body_entered" from="10/Objects/@Area2D@67249" to="10/Objects/@Area2D@67249" method="_on_body_entered"]
+[connection signal="body_entered" from="10/Objects/@Area2D@167416" to="10/Objects/@Area2D@167416" method="_on_body_entered"]
+[connection signal="body_entered" from="10/Objects/@Area2D@167417" to="10/Objects/@Area2D@167417" method="_on_body_entered"]
+[connection signal="body_entered" from="10/Objects/@Area2D@167418" to="10/Objects/@Area2D@167418" method="_on_body_entered"]
+[connection signal="body_entered" from="10/Objects/@Area2D@167419" to="10/Objects/@Area2D@167419" method="_on_body_entered"]
+[connection signal="body_entered" from="10/Objects/@Area2D@167420" to="10/Objects/@Area2D@167420" method="_on_body_entered"]
 [connection signal="body_entered" from="11/Objects/Spike" to="11/Objects/Spike" method="_on_body_entered"]
-[connection signal="body_entered" from="11/Objects/@Area2D@67521" to="11/Objects/@Area2D@67521" method="_on_body_entered"]
-[connection signal="body_entered" from="11/Objects/@Area2D@67522" to="11/Objects/@Area2D@67522" method="_on_body_entered"]
-[connection signal="body_entered" from="11/Objects/@Area2D@67523" to="11/Objects/@Area2D@67523" method="_on_body_entered"]
-[connection signal="body_entered" from="11/Objects/@Area2D@67524" to="11/Objects/@Area2D@67524" method="_on_body_entered"]
-[connection signal="body_entered" from="11/Objects/@Area2D@67525" to="11/Objects/@Area2D@67525" method="_on_body_entered"]
+[connection signal="body_entered" from="11/Objects/@Area2D@167435" to="11/Objects/@Area2D@167435" method="_on_body_entered"]
+[connection signal="body_entered" from="11/Objects/@Area2D@167436" to="11/Objects/@Area2D@167436" method="_on_body_entered"]
+[connection signal="body_entered" from="11/Objects/@Area2D@167437" to="11/Objects/@Area2D@167437" method="_on_body_entered"]
+[connection signal="body_entered" from="11/Objects/@Area2D@167438" to="11/Objects/@Area2D@167438" method="_on_body_entered"]
+[connection signal="body_entered" from="11/Objects/@Area2D@167439" to="11/Objects/@Area2D@167439" method="_on_body_entered"]
 [connection signal="body_entered" from="12/Objects/Spike" to="12/Objects/Spike" method="_on_body_entered"]
-[connection signal="body_entered" from="12/Objects/@Area2D@67797" to="12/Objects/@Area2D@67797" method="_on_body_entered"]
-[connection signal="body_entered" from="12/Objects/@Area2D@67798" to="12/Objects/@Area2D@67798" method="_on_body_entered"]
-[connection signal="body_entered" from="specialroom1/Objects/@Area2D@52641" to="specialroom1/Objects/@Area2D@52641" method="_on_body_entered"]
-[connection signal="body_entered" from="specialroom1/Objects/@Area2D@52647" to="specialroom1/Objects/@Area2D@52647" method="_on_body_entered"]
-[connection signal="body_entered" from="specialroom1/Objects/@Area2D@52670" to="specialroom1/Objects/@Area2D@52670" method="_on_body_entered"]
-[connection signal="body_entered" from="specialroom1/Objects/@Area2D@52676" to="specialroom1/Objects/@Area2D@52676" method="_on_body_entered"]
-[connection signal="body_entered" from="specialroom1/Objects/@Area2D@52677" to="specialroom1/Objects/@Area2D@52677" method="_on_body_entered"]
-[connection signal="body_entered" from="specialroom1/Objects/@Area2D@54117" to="specialroom1/Objects/@Area2D@54117" method="_on_body_entered"]
-[connection signal="body_entered" from="specialroom1/Objects/@Area2D@54119" to="specialroom1/Objects/@Area2D@54119" method="_on_body_entered"]
-[connection signal="body_entered" from="specialroom1/Objects/@Area2D@54125" to="specialroom1/Objects/@Area2D@54125" method="_on_body_entered"]
-[connection signal="body_entered" from="specialroom1/Objects/@Area2D@54127" to="specialroom1/Objects/@Area2D@54127" method="_on_body_entered"]
-[connection signal="body_entered" from="specialroom1/Objects/@Area2D@54128" to="specialroom1/Objects/@Area2D@54128" method="_on_body_entered"]
-[connection signal="body_entered" from="specialroom1/Objects/@Area2D@54172" to="specialroom1/Objects/@Area2D@54172" method="_on_body_entered"]
-[connection signal="body_entered" from="specialroom1/Objects/@Area2D@54190" to="specialroom1/Objects/@Area2D@54190" method="_on_body_entered"]
-[connection signal="body_entered" from="specialroom1/Objects/@Area2D@54191" to="specialroom1/Objects/@Area2D@54191" method="_on_body_entered"]
-[connection signal="body_entered" from="specialroom1/Objects/@Area2D@54194" to="specialroom1/Objects/@Area2D@54194" method="_on_body_entered"]
-[connection signal="body_entered" from="specialroom1/Objects/@Area2D@54195" to="specialroom1/Objects/@Area2D@54195" method="_on_body_entered"]
-[connection signal="body_entered" from="specialroom1/Objects/@Area2D@54197" to="specialroom1/Objects/@Area2D@54197" method="_on_body_entered"]
-[connection signal="body_entered" from="specialroom1/Objects/@Area2D@54198" to="specialroom1/Objects/@Area2D@54198" method="_on_body_entered"]
-[connection signal="body_entered" from="specialroom1/Objects/@Area2D@69901" to="specialroom1/Objects/@Area2D@69901" method="_on_body_entered"]
-[connection signal="body_entered" from="specialroom1/Objects/@Area2D@69902" to="specialroom1/Objects/@Area2D@69902" method="_on_body_entered"]
-[connection signal="body_entered" from="specialroom1/Objects/@Area2D@69903" to="specialroom1/Objects/@Area2D@69903" method="_on_body_entered"]
-[connection signal="body_entered" from="specialroom1/Objects/@Area2D@69910" to="specialroom1/Objects/@Area2D@69910" method="_on_body_entered"]
-[connection signal="body_entered" from="specialroom1/Objects/@Area2D@69911" to="specialroom1/Objects/@Area2D@69911" method="_on_body_entered"]
+[connection signal="body_entered" from="12/Objects/@Area2D@167455" to="12/Objects/@Area2D@167455" method="_on_body_entered"]
+[connection signal="body_entered" from="12/Objects/@Area2D@167456" to="12/Objects/@Area2D@167456" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom1/Objects/Spike" to="specialroom1/Objects/Spike" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom1/Objects/@Area2D@167149" to="specialroom1/Objects/@Area2D@167149" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom1/Objects/@Area2D@167150" to="specialroom1/Objects/@Area2D@167150" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom1/Objects/@Area2D@167151" to="specialroom1/Objects/@Area2D@167151" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom1/Objects/@Area2D@167152" to="specialroom1/Objects/@Area2D@167152" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom1/Objects/@Area2D@167153" to="specialroom1/Objects/@Area2D@167153" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom1/Objects/@Area2D@167154" to="specialroom1/Objects/@Area2D@167154" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom1/Objects/@Area2D@167155" to="specialroom1/Objects/@Area2D@167155" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom1/Objects/@Area2D@167156" to="specialroom1/Objects/@Area2D@167156" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom1/Objects/@Area2D@167157" to="specialroom1/Objects/@Area2D@167157" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom1/Objects/@Area2D@167158" to="specialroom1/Objects/@Area2D@167158" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom1/Objects/@Area2D@167159" to="specialroom1/Objects/@Area2D@167159" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom1/Objects/@Area2D@167160" to="specialroom1/Objects/@Area2D@167160" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom1/Objects/@Area2D@167161" to="specialroom1/Objects/@Area2D@167161" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom1/Objects/@Area2D@167162" to="specialroom1/Objects/@Area2D@167162" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom1/Objects/@Area2D@167163" to="specialroom1/Objects/@Area2D@167163" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom1/Objects/@Area2D@167164" to="specialroom1/Objects/@Area2D@167164" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom1/Objects/@Area2D@167165" to="specialroom1/Objects/@Area2D@167165" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom1/Objects/@Area2D@167166" to="specialroom1/Objects/@Area2D@167166" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom1/Objects/@Area2D@167167" to="specialroom1/Objects/@Area2D@167167" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom1/Objects/@Area2D@167168" to="specialroom1/Objects/@Area2D@167168" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom1/Objects/@Area2D@167169" to="specialroom1/Objects/@Area2D@167169" method="_on_body_entered"]
 [connection signal="body_entered" from="specialroom2/Objects/Spike" to="specialroom2/Objects/Spike" method="_on_body_entered"]
-[connection signal="body_entered" from="specialroom2/Objects/@Area2D@54491" to="specialroom2/Objects/@Area2D@54491" method="_on_body_entered"]
-[connection signal="body_entered" from="specialroom2/Objects/@Area2D@54494" to="specialroom2/Objects/@Area2D@54494" method="_on_body_entered"]
-[connection signal="body_entered" from="specialroom2/Objects/@Area2D@54498" to="specialroom2/Objects/@Area2D@54498" method="_on_body_entered"]
-[connection signal="body_entered" from="specialroom2/Objects/@Area2D@54500" to="specialroom2/Objects/@Area2D@54500" method="_on_body_entered"]
-[connection signal="body_entered" from="specialroom2/Objects/@Area2D@54502" to="specialroom2/Objects/@Area2D@54502" method="_on_body_entered"]
-[connection signal="body_entered" from="specialroom2/Objects/@Area2D@54504" to="specialroom2/Objects/@Area2D@54504" method="_on_body_entered"]
-[connection signal="body_entered" from="specialroom2/Objects/@Area2D@54506" to="specialroom2/Objects/@Area2D@54506" method="_on_body_entered"]
-[connection signal="body_entered" from="specialroom2/Objects/@Area2D@54509" to="specialroom2/Objects/@Area2D@54509" method="_on_body_entered"]
-[connection signal="body_entered" from="specialroom2/Objects/@Area2D@54511" to="specialroom2/Objects/@Area2D@54511" method="_on_body_entered"]
-[connection signal="body_entered" from="specialroom2/Objects/@Area2D@54512" to="specialroom2/Objects/@Area2D@54512" method="_on_body_entered"]
-[connection signal="body_entered" from="specialroom2/Objects/@Area2D@54513" to="specialroom2/Objects/@Area2D@54513" method="_on_body_entered"]
-[connection signal="body_entered" from="specialroom2/Objects/@Area2D@54515" to="specialroom2/Objects/@Area2D@54515" method="_on_body_entered"]
-[connection signal="body_entered" from="specialroom2/Objects/@Area2D@54521" to="specialroom2/Objects/@Area2D@54521" method="_on_body_entered"]
-[connection signal="body_entered" from="specialroom2/Objects/@Area2D@54522" to="specialroom2/Objects/@Area2D@54522" method="_on_body_entered"]
-[connection signal="body_entered" from="specialroom2/Objects/@Area2D@54523" to="specialroom2/Objects/@Area2D@54523" method="_on_body_entered"]
-[connection signal="body_entered" from="specialroom2/Objects/@Area2D@54524" to="specialroom2/Objects/@Area2D@54524" method="_on_body_entered"]
-[connection signal="body_entered" from="specialroom2/Objects/@Area2D@54525" to="specialroom2/Objects/@Area2D@54525" method="_on_body_entered"]
-[connection signal="body_entered" from="specialroom2/Objects/@Area2D@70183" to="specialroom2/Objects/@Area2D@70183" method="_on_body_entered"]
-[connection signal="body_entered" from="specialroom2/Objects/@Area2D@70184" to="specialroom2/Objects/@Area2D@70184" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom2/Objects/@Area2D@167191" to="specialroom2/Objects/@Area2D@167191" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom2/Objects/@Area2D@167192" to="specialroom2/Objects/@Area2D@167192" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom2/Objects/@Area2D@167193" to="specialroom2/Objects/@Area2D@167193" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom2/Objects/@Area2D@167194" to="specialroom2/Objects/@Area2D@167194" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom2/Objects/@Area2D@167195" to="specialroom2/Objects/@Area2D@167195" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom2/Objects/@Area2D@167196" to="specialroom2/Objects/@Area2D@167196" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom2/Objects/@Area2D@167197" to="specialroom2/Objects/@Area2D@167197" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom2/Objects/@Area2D@167198" to="specialroom2/Objects/@Area2D@167198" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom2/Objects/@Area2D@167199" to="specialroom2/Objects/@Area2D@167199" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom2/Objects/@Area2D@167200" to="specialroom2/Objects/@Area2D@167200" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom2/Objects/@Area2D@167201" to="specialroom2/Objects/@Area2D@167201" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom2/Objects/@Area2D@167202" to="specialroom2/Objects/@Area2D@167202" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom2/Objects/@Area2D@167203" to="specialroom2/Objects/@Area2D@167203" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom2/Objects/@Area2D@167204" to="specialroom2/Objects/@Area2D@167204" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom2/Objects/@Area2D@167205" to="specialroom2/Objects/@Area2D@167205" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom2/Objects/@Area2D@167206" to="specialroom2/Objects/@Area2D@167206" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom2/Objects/@Area2D@167207" to="specialroom2/Objects/@Area2D@167207" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom2/Objects/@Area2D@167208" to="specialroom2/Objects/@Area2D@167208" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom2/Objects/@Area2D@167209" to="specialroom2/Objects/@Area2D@167209" method="_on_body_entered"]
 [connection signal="body_entered" from="specialroom10/Objects/Spike" to="specialroom10/Objects/Spike" method="_on_body_entered"]
-[connection signal="body_entered" from="specialroom10/Objects/@Area2D@55317" to="specialroom10/Objects/@Area2D@55317" method="_on_body_entered"]
-[connection signal="body_entered" from="specialroom10/Objects/@Area2D@55318" to="specialroom10/Objects/@Area2D@55318" method="_on_body_entered"]
-[connection signal="body_entered" from="specialroom10/Objects/@Area2D@55319" to="specialroom10/Objects/@Area2D@55319" method="_on_body_entered"]
-[connection signal="body_entered" from="specialroom10/Objects/@Area2D@55320" to="specialroom10/Objects/@Area2D@55320" method="_on_body_entered"]
-[connection signal="body_entered" from="specialroom10/Objects/@Area2D@55321" to="specialroom10/Objects/@Area2D@55321" method="_on_body_entered"]
-[connection signal="body_entered" from="specialroom10/Objects/@Area2D@55322" to="specialroom10/Objects/@Area2D@55322" method="_on_body_entered"]
-[connection signal="body_entered" from="specialroom10/Objects/@Area2D@55323" to="specialroom10/Objects/@Area2D@55323" method="_on_body_entered"]
-[connection signal="body_entered" from="specialroom10/Objects/@Area2D@55324" to="specialroom10/Objects/@Area2D@55324" method="_on_body_entered"]
-[connection signal="body_entered" from="specialroom10/Objects/@Area2D@55325" to="specialroom10/Objects/@Area2D@55325" method="_on_body_entered"]
-[connection signal="body_entered" from="specialroom10/Objects/@Area2D@55326" to="specialroom10/Objects/@Area2D@55326" method="_on_body_entered"]
-[connection signal="body_entered" from="specialroom10/Objects/@Area2D@55327" to="specialroom10/Objects/@Area2D@55327" method="_on_body_entered"]
-[connection signal="body_entered" from="specialroom10/Objects/@Area2D@55328" to="specialroom10/Objects/@Area2D@55328" method="_on_body_entered"]
-[connection signal="body_entered" from="specialroom10/Objects/@Area2D@55329" to="specialroom10/Objects/@Area2D@55329" method="_on_body_entered"]
-[connection signal="body_entered" from="specialroom10/Objects/@Area2D@55330" to="specialroom10/Objects/@Area2D@55330" method="_on_body_entered"]
-[connection signal="body_entered" from="specialroom10/Objects/@Area2D@55331" to="specialroom10/Objects/@Area2D@55331" method="_on_body_entered"]
-[connection signal="body_entered" from="specialroom10/Objects/@Area2D@55332" to="specialroom10/Objects/@Area2D@55332" method="_on_body_entered"]
-[connection signal="body_entered" from="specialroom10/Objects/@Area2D@55333" to="specialroom10/Objects/@Area2D@55333" method="_on_body_entered"]
-[connection signal="body_entered" from="specialroom10/Objects/@Area2D@55334" to="specialroom10/Objects/@Area2D@55334" method="_on_body_entered"]
-[connection signal="body_entered" from="specialroom10/Objects/@Area2D@55335" to="specialroom10/Objects/@Area2D@55335" method="_on_body_entered"]
-[connection signal="body_entered" from="specialroom10/Objects/@Area2D@55336" to="specialroom10/Objects/@Area2D@55336" method="_on_body_entered"]
-[connection signal="body_entered" from="specialroom10/Objects/@Area2D@55337" to="specialroom10/Objects/@Area2D@55337" method="_on_body_entered"]
-[connection signal="body_entered" from="specialroom10/Objects/@Area2D@55338" to="specialroom10/Objects/@Area2D@55338" method="_on_body_entered"]
-[connection signal="body_entered" from="specialroom10/Objects/@Area2D@55339" to="specialroom10/Objects/@Area2D@55339" method="_on_body_entered"]
-[connection signal="body_entered" from="specialroom10/Objects/@Area2D@55340" to="specialroom10/Objects/@Area2D@55340" method="_on_body_entered"]
-[connection signal="body_entered" from="specialroom10/Objects/@Area2D@55341" to="specialroom10/Objects/@Area2D@55341" method="_on_body_entered"]
-[connection signal="body_entered" from="specialroom10/Objects/@Area2D@55342" to="specialroom10/Objects/@Area2D@55342" method="_on_body_entered"]
-[connection signal="body_entered" from="specialroom10/Objects/@Area2D@55343" to="specialroom10/Objects/@Area2D@55343" method="_on_body_entered"]
-[connection signal="body_entered" from="specialroom10/Objects/@Area2D@55344" to="specialroom10/Objects/@Area2D@55344" method="_on_body_entered"]
-[connection signal="body_entered" from="specialroom10/Objects/@Area2D@55345" to="specialroom10/Objects/@Area2D@55345" method="_on_body_entered"]
-[connection signal="body_entered" from="specialroom10/Objects/@Area2D@55346" to="specialroom10/Objects/@Area2D@55346" method="_on_body_entered"]
-[connection signal="body_entered" from="specialroom10/Objects/@Area2D@55347" to="specialroom10/Objects/@Area2D@55347" method="_on_body_entered"]
-[connection signal="body_entered" from="specialroom10/Objects/@Area2D@55348" to="specialroom10/Objects/@Area2D@55348" method="_on_body_entered"]
-[connection signal="body_entered" from="specialroom10/Objects/@Area2D@55349" to="specialroom10/Objects/@Area2D@55349" method="_on_body_entered"]
-[connection signal="body_entered" from="specialroom10/Objects/@Area2D@55350" to="specialroom10/Objects/@Area2D@55350" method="_on_body_entered"]
-[connection signal="body_entered" from="specialroom10/Objects/@Area2D@55351" to="specialroom10/Objects/@Area2D@55351" method="_on_body_entered"]
-[connection signal="body_entered" from="specialroom10/Objects/@Area2D@55352" to="specialroom10/Objects/@Area2D@55352" method="_on_body_entered"]
-[connection signal="body_entered" from="specialroom10/Objects/@Area2D@55353" to="specialroom10/Objects/@Area2D@55353" method="_on_body_entered"]
-[connection signal="body_entered" from="specialroom10/Objects/@Area2D@55354" to="specialroom10/Objects/@Area2D@55354" method="_on_body_entered"]
-[connection signal="body_entered" from="specialroom10/Objects/@Area2D@55355" to="specialroom10/Objects/@Area2D@55355" method="_on_body_entered"]
-[connection signal="body_entered" from="specialroom10/Objects/@Area2D@55356" to="specialroom10/Objects/@Area2D@55356" method="_on_body_entered"]
-[connection signal="body_entered" from="specialroom10/Objects/@Area2D@55357" to="specialroom10/Objects/@Area2D@55357" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom10/Objects/@Area2D@167307" to="specialroom10/Objects/@Area2D@167307" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom10/Objects/@Area2D@167308" to="specialroom10/Objects/@Area2D@167308" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom10/Objects/@Area2D@167309" to="specialroom10/Objects/@Area2D@167309" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom10/Objects/@Area2D@167310" to="specialroom10/Objects/@Area2D@167310" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom10/Objects/@Area2D@167311" to="specialroom10/Objects/@Area2D@167311" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom10/Objects/@Area2D@167312" to="specialroom10/Objects/@Area2D@167312" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom10/Objects/@Area2D@167313" to="specialroom10/Objects/@Area2D@167313" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom10/Objects/@Area2D@167314" to="specialroom10/Objects/@Area2D@167314" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom10/Objects/@Area2D@167315" to="specialroom10/Objects/@Area2D@167315" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom10/Objects/@Area2D@167316" to="specialroom10/Objects/@Area2D@167316" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom10/Objects/@Area2D@167317" to="specialroom10/Objects/@Area2D@167317" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom10/Objects/@Area2D@167318" to="specialroom10/Objects/@Area2D@167318" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom10/Objects/@Area2D@167319" to="specialroom10/Objects/@Area2D@167319" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom10/Objects/@Area2D@167320" to="specialroom10/Objects/@Area2D@167320" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom10/Objects/@Area2D@167321" to="specialroom10/Objects/@Area2D@167321" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom10/Objects/@Area2D@167322" to="specialroom10/Objects/@Area2D@167322" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom10/Objects/@Area2D@167323" to="specialroom10/Objects/@Area2D@167323" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom10/Objects/@Area2D@167324" to="specialroom10/Objects/@Area2D@167324" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom10/Objects/@Area2D@167325" to="specialroom10/Objects/@Area2D@167325" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom10/Objects/@Area2D@167326" to="specialroom10/Objects/@Area2D@167326" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom10/Objects/@Area2D@167327" to="specialroom10/Objects/@Area2D@167327" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom10/Objects/@Area2D@167328" to="specialroom10/Objects/@Area2D@167328" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom10/Objects/@Area2D@167329" to="specialroom10/Objects/@Area2D@167329" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom10/Objects/@Area2D@167330" to="specialroom10/Objects/@Area2D@167330" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom10/Objects/@Area2D@167331" to="specialroom10/Objects/@Area2D@167331" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom10/Objects/@Area2D@167332" to="specialroom10/Objects/@Area2D@167332" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom10/Objects/@Area2D@167333" to="specialroom10/Objects/@Area2D@167333" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom10/Objects/@Area2D@167334" to="specialroom10/Objects/@Area2D@167334" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom10/Objects/@Area2D@167335" to="specialroom10/Objects/@Area2D@167335" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom10/Objects/@Area2D@167336" to="specialroom10/Objects/@Area2D@167336" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom10/Objects/@Area2D@167337" to="specialroom10/Objects/@Area2D@167337" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom10/Objects/@Area2D@167338" to="specialroom10/Objects/@Area2D@167338" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom10/Objects/@Area2D@167339" to="specialroom10/Objects/@Area2D@167339" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom10/Objects/@Area2D@167340" to="specialroom10/Objects/@Area2D@167340" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom10/Objects/@Area2D@167341" to="specialroom10/Objects/@Area2D@167341" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom10/Objects/@Area2D@167342" to="specialroom10/Objects/@Area2D@167342" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom10/Objects/@Area2D@167343" to="specialroom10/Objects/@Area2D@167343" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom10/Objects/@Area2D@167344" to="specialroom10/Objects/@Area2D@167344" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom10/Objects/@Area2D@167345" to="specialroom10/Objects/@Area2D@167345" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom10/Objects/@Area2D@167346" to="specialroom10/Objects/@Area2D@167346" method="_on_body_entered"]
+[connection signal="body_entered" from="specialroom10/Objects/@Area2D@167347" to="specialroom10/Objects/@Area2D@167347" method="_on_body_entered"]

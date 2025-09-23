@@ -5,9 +5,19 @@ func _play_sound(stream: AudioStream):
 	var audioPlayer = AudioStreamPlayer.new()
 	audioPlayer.stream = stream
 	add_child(audioPlayer)
+	
 	audioPlayer.play()
 	audioPlayer.finished.connect(remove_node.bind(audioPlayer)) #delete after done playing
 
+func _play_sound_pitch(stream: AudioStream, min_pitch, max_pitch):
+	var audioPlayer = AudioStreamPlayer.new()
+	audioPlayer.stream = stream
+	add_child(audioPlayer)
+	
+	audioPlayer.pitch_scale = randf_range(min_pitch, max_pitch)
+	
+	audioPlayer.play()
+	audioPlayer.finished.connect(remove_node.bind(audioPlayer)) #delete after done playing
 #Seek a sound
 func _play_until(stream: AudioStream , volume: float, to_pos: float):
 	var audioPlayer = AudioStreamPlayer.new()

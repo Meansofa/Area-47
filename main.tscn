@@ -1,4 +1,4 @@
-[gd_scene load_steps=65 format=3 uid="uid://d1e5ntx366pji"]
+[gd_scene load_steps=64 format=3 uid="uid://d1e5ntx366pji"]
 
 [ext_resource type="Texture2D" uid="uid://cm5gmhdmgxaka" path="res://Art/generic_char_v0.2/png/green/char_green_1.png" id="1_0xm2m"]
 [ext_resource type="Script" uid="uid://bsghx20ktlype" path="res://Scripts/player.gd" id="1_1bvp3"]
@@ -11,7 +11,6 @@
 [ext_resource type="AudioStream" uid="uid://bvx0k2d1g6j43" path="res://Art/Music/Real T-Rex Sounds.mp3" id="10_4c57u"]
 [ext_resource type="Texture2D" uid="uid://de3cdpjtk1hv2" path="res://Art/Catacombs/interact.png" id="10_dg77c"]
 [ext_resource type="Material" uid="uid://cm6p3hx8dagj5" path="res://Art/Themes/text_blend.tres" id="10_ycdy4"]
-[ext_resource type="Script" uid="uid://bybwgli3v218" path="res://Scripts/audio_manager.gd" id="11_efxa6"]
 [ext_resource type="Theme" uid="uid://bkr456rqh2rwc" path="res://Art/Themes/main.tres" id="11_w48qg"]
 [ext_resource type="Texture2D" uid="uid://dax71vahnnf6x" path="res://Art/blood_screen4.png" id="12_w48qg"]
 
@@ -227,7 +226,7 @@ animations = [{
 }],
 "loop": true,
 "name": &"run",
-"speed": 10.0
+"speed": 12.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -292,7 +291,6 @@ resource_name = "HorizontalSlash"
 script/source = "extends Area2D
 
 @onready var game_manager = get_tree().root.get_node(\"Main\")
-@onready var audio_manager: Node = $\"../AudioManager\"
 @onready var enemy_sprite: Sprite2D = $HorizontalSlash
 @export var player: Node2D
 @export var speed: float = 200.0
@@ -343,7 +341,7 @@ func _process(delta: float) -> void:
 		_reposition_and_fire()
 	elif not is_music_playing and cooldown_timer <= 10:
 		is_music_playing = true
-		audio_manager._play_from_until(DINOSAURS_SOUNDS, 0.0, 58, 78)
+		AudioManager._play_from_until(DINOSAURS_SOUNDS, 0.0, 58, 78)
 
 
 func _reposition_and_fire() -> void:
@@ -388,10 +386,10 @@ func _reposition_and_fire() -> void:
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group(\"Player\"):
 		enemy_sprite.texture = BITE
-		body.hurt(3)
 		if body.lives < 4:
 			body.set_deferred(\"visible\", false)
 			body._dead()
+		body.hurt(3)
 		await get_tree().create_timer(0.5).timeout
 		enemy_sprite.texture = HORIZONTAL_SLASH
 		
@@ -546,6 +544,8 @@ func _ready() -> void:
 	self_modulate.a = 0.6
 
 func change_screen(lives):
+	if lives >= 4:
+		visible = false
 	if lives == 3:
 		texture = BLOOD_SCREEN
 		self_modulate.a = 0.4
@@ -597,6 +597,7 @@ shape = SubResource("RectangleShape2D_1bvp3")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" groups=["Player"]]
 sprite_frames = SubResource("SpriteFrames_ryguw")
+animation = &"run"
 autoplay = "default"
 
 [node name="RemoteTransform2D" type="RemoteTransform2D" parent="Player"]
@@ -700,6 +701,7 @@ size_flags_vertical = 4
 theme_override_styles/panel = SubResource("StyleBoxEmpty_efxa6")
 
 [node name="shield" type="TouchScreenButton" parent="CanvasLayer/Control/Controls/VBoxContainer/ShieldButton"]
+self_modulate = Color(1, 1, 1, 0.5529412)
 texture_normal = ExtResource("8_5vw27")
 script = SubResource("GDScript_dg77c")
 
@@ -787,6 +789,7 @@ vertical_alignment = 1
 script = SubResource("GDScript_w48qg")
 
 [node name="bleeding_screen" type="TextureRect" parent="CanvasLayer"]
+visible = false
 offset_right = 40.0
 offset_bottom = 40.0
 mouse_filter = 2
@@ -796,9 +799,6 @@ script = SubResource("GDScript_vivmo")
 [node name="BGmusic" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("10_4c57u")
 autoplay = true
-
-[node name="AudioManager" type="Node" parent="."]
-script = ExtResource("11_efxa6")
 
 [connection signal="player_dead" from="Player" to="." method="_on_player_player_dead"]
 [connection signal="area_entered" from="Player/ChestDetector" to="Player/ChestDetector" method="_on_area_entered"]
